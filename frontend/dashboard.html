@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGY | Dashboard Data Siswa</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<!-- Google Fonts - Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+
+<style>
+:root{
+  --cgy-navy-900:#0B1E3D;
+  --cgy-navy-800:#0F2A54;
+  --cgy-blue-700:#1D4ED8;
+  --cgy-blue-600:#2563EB;
+  --cgy-blue-500:#3B82F6;
+  --cgy-blue-100:#E8F0FE;
+  --cgy-gray-50:#F4F6FA;
+  --cgy-gray-100:#EDF0F5;
+  --cgy-gray-200:#E3E8F0;
+  --cgy-gray-400:#9AA5B5;
+  --cgy-gray-600:#5B6B82;
+  --cgy-gray-900:#1C2536;
+  --white:#FFFFFF;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-soft:0 4px 18px rgba(15,42,84,0.06);
+  --shadow-softer:0 2px 10px rgba(15,42,84,0.05);
+  --sidebar-w:264px;
+}
+
+*{box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cgy-gray-50);
+  color:var(--cgy-gray-900);
+  font-size:14.5px;
+  overflow-x:hidden;
+}
+a{text-decoration:none;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-thumb{background:var(--cgy-gray-400);border-radius:10px;}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:var(--sidebar-w);
+  background:linear-gradient(195deg,var(--cgy-navy-900) 0%, var(--cgy-navy-800) 100%);
+  color:#DCE6F7;
+  z-index:1040;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s ease;
+}
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:22px 22px 20px 22px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-brand .brand-badge{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--cgy-blue-500),var(--cgy-blue-700));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;color:#fff;
+  box-shadow:0 4px 14px rgba(37,99,235,0.5);
+  flex-shrink:0;
+}
+.sidebar-brand .brand-text{line-height:1.15;}
+.sidebar-brand .brand-text .b1{font-weight:700;font-size:15.5px;color:#fff;letter-spacing:.3px;}
+.sidebar-brand .brand-text .b2{font-size:10.5px;color:#8DA3C7;font-weight:400;}
+
+.sidebar-nav{
+  padding:18px 14px;
+  flex:1;
+  overflow-y:auto;
+}
+.sidebar-section-label{
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:#5E799F;
+  padding:10px 12px 6px;
+  font-weight:600;
+}
+.sidebar-nav .nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#B7C6E0;
+  padding:11px 14px;
+  border-radius:10px;
+  font-size:13.8px;
+  font-weight:500;
+  margin-bottom:3px;
+  transition:all .18s ease;
+  position:relative;
+}
+.sidebar-nav .nav-link i{
+  width:18px;text-align:center;font-size:15px;
+  color:#7C93BC;
+  transition:color .18s ease;
+}
+.sidebar-nav .nav-link:hover{
+  background:rgba(255,255,255,0.06);
+  color:#fff;
+}
+.sidebar-nav .nav-link:hover i{color:#fff;}
+.sidebar-nav .nav-link.active{
+  background:linear-gradient(90deg, rgba(37,99,235,0.95), rgba(59,130,246,0.75));
+  color:#fff;
+  box-shadow:0 6px 16px rgba(29,78,216,0.35);
+}
+.sidebar-nav .nav-link.active i{color:#fff;}
+.sidebar-nav .nav-link .badge-count{
+  margin-left:auto;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  font-size:10.5px;
+  padding:2px 7px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+.sidebar-footer{
+  padding:16px 14px 20px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-footer .nav-link{color:#F3B8B8;}
+.sidebar-footer .nav-link i{color:#F3B8B8;}
+.sidebar-footer .nav-link:hover{background:rgba(239,68,68,0.12);color:#fff;}
+.sidebar-footer .nav-link:hover i{color:#fff;}
+
+/* ================= MAIN WRAPPER ================= */
+.main-wrapper{
+  margin-left:var(--sidebar-w);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:margin .3s ease;
+}
+
+/* ================= NAVBAR ================= */
+.topnavbar{
+  position:sticky;top:0;z-index:1030;
+  background:var(--white);
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 26px;
+  box-shadow:var(--shadow-softer);
+}
+.navbar-left{display:flex;align-items:center;gap:16px;}
+.btn-burger{
+  display:none;
+  background:var(--cgy-gray-100);
+  border:none;width:38px;height:38px;border-radius:10px;
+  align-items:center;justify-content:center;color:var(--cgy-gray-900);
+}
+.search-box{
+  position:relative;
+  width:340px;
+}
+.search-box input{
+  width:100%;
+  padding:9px 14px 9px 38px;
+  border-radius:10px;
+  border:1px solid var(--cgy-gray-200);
+  background:var(--cgy-gray-50);
+  font-size:13.3px;
+  font-family:'Poppins',sans-serif;
+  outline:none;
+  transition:border .15s ease, box-shadow .15s ease;
+}
+.search-box input:focus{
+  border-color:var(--cgy-blue-500);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+  background:var(--white);
+}
+.search-box i{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:var(--cgy-gray-400);font-size:13px;
+}
+
+.navbar-right{display:flex;align-items:center;gap:20px;}
+.icon-btn{
+  position:relative;
+  width:40px;height:40px;
+  border-radius:10px;
+  background:var(--cgy-gray-100);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cgy-gray-600);
+  font-size:15px;
+  transition:background .15s ease;
+}
+.icon-btn:hover{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.icon-btn .dot{
+  position:absolute;top:7px;right:8px;
+  width:8px;height:8px;border-radius:50%;
+  background:#EF4444;border:2px solid var(--white);
+}
+.profile-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 12px 6px 6px;
+  border-radius:12px;
+  background:var(--cgy-gray-100);
+  cursor:pointer;
+}
+.profile-chip img{
+  width:34px;height:34px;border-radius:9px;object-fit:cover;
+}
+.profile-chip .p-name{font-size:12.8px;font-weight:600;color:var(--cgy-gray-900);line-height:1.1;}
+.profile-chip .p-role{font-size:10.6px;color:var(--cgy-gray-400);}
+
+/* ================= CONTENT ================= */
+.content{
+  padding:26px 28px 40px;
+  flex:1;
+}
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:22px;
+}
+.page-header h4{font-weight:700;margin:0 0 4px;color:var(--cgy-gray-900);}
+.page-header p{margin:0;color:var(--cgy-gray-600);font-size:13px;}
+
+.action-buttons{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-cgy{
+  border:none;border-radius:10px;
+  padding:9px 16px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  transition:all .18s ease;
+}
+.btn-cgy-primary{background:var(--cgy-blue-600);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,0.3);}
+.btn-cgy-primary:hover{background:var(--cgy-blue-700);color:#fff;}
+.btn-cgy-outline{background:var(--white);color:var(--cgy-gray-900);border:1px solid var(--cgy-gray-200);}
+.btn-cgy-outline:hover{background:var(--cgy-gray-100);}
+.btn-cgy-soft{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.btn-cgy-soft:hover{background:#D9E7FE;}
+
+/* Stat cards */
+.stat-card{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  box-shadow:var(--shadow-soft);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  height:100%;
+  border:1px solid var(--cgy-gray-100);
+  position:relative;
+  overflow:hidden;
+}
+.stat-icon{
+  width:52px;height:52px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#fff;
+  flex-shrink:0;
+}
+.stat-info .stat-value{font-size:24px;font-weight:700;color:var(--cgy-gray-900);line-height:1.2;}
+.stat-info .stat-label{font-size:12.5px;color:var(--cgy-gray-600);font-weight:500;}
+.stat-trend{
+  position:absolute;
+  top:16px;right:18px;
+  font-size:11px;font-weight:600;
+  padding:3px 8px;border-radius:20px;
+}
+.stat-trend.up{background:#E7F8EE;color:#16A34A;}
+.stat-trend.down{background:#FDEDED;color:#EF4444;}
+
+/* Panels */
+.panel{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--cgy-gray-100);
+  height:100%;
+}
+.panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;
+  border-bottom:1px solid var(--cgy-gray-100);
+}
+.panel-header h6{margin:0;font-weight:700;font-size:14.5px;color:var(--cgy-gray-900);}
+.panel-header .panel-sub{font-size:11.5px;color:var(--cgy-gray-400);}
+.panel-body{padding:18px 20px;}
+
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+/* Table */
+.table-cgy{margin:0;}
+.table-cgy thead th{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--cgy-gray-400);
+  font-weight:600;
+  border-bottom:1px solid var(--cgy-gray-100);
+  padding:10px 8px;
+  white-space:nowrap;
+}
+.table-cgy tbody td{
+  padding:12px 8px;
+  vertical-align:middle;
+  border-bottom:1px solid var(--cgy-gray-50);
+  font-size:13px;
+}
+.emp-avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;}
+.emp-name{font-weight:600;color:var(--cgy-gray-900);}
+.emp-sub{font-size:11px;color:var(--cgy-gray-400);}
+.badge-status{
+  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;
+}
+.badge-status.tetap{background:#E7F8EE;color:#16A34A;}
+.badge-status.kontrak{background:#FFF6E0;color:#D97706;}
+.badge-status.magang{background:#E8F0FE;color:#2563EB;}
+
+/* Activity */
+.activity-item{
+  display:flex;gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--cgy-gray-50);
+}
+.activity-item:last-child{border-bottom:none;}
+.activity-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;flex-shrink:0;
+}
+.activity-text{font-size:12.8px;color:var(--cgy-gray-900);font-weight:500;line-height:1.4;}
+.activity-time{font-size:11px;color:var(--cgy-gray-400);}
+
+/* Responsive */
+@media (max-width:1200px){
+  .search-box{width:230px;}
+}
+@media (max-width:991.98px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.show{transform:translateX(0);box-shadow:0 0 40px rgba(0,0,0,0.25);}
+  .main-wrapper{margin-left:0;}
+  .btn-burger{display:flex;}
+  .search-box{display:none;}
+  .profile-chip .p-role,.profile-chip .p-name{display:none;}
+}
+@media (max-width:575.98px){
+  .content{padding:18px 14px 30px;}
+  .topnavbar{padding:0 14px;}
+  .page-header{align-items:flex-start;}
+  .action-buttons .btn-cgy span{display:none;}
+  .action-buttons .btn-cgy{padding:9px 12px;}
+}
+
+.overlay-backdrop{
+  display:none;
+  position:fixed;inset:0;background:rgba(11,30,61,0.4);
+  z-index:1035;
+}
+.overlay-backdrop.show{display:block;}
+.btn-logout-top{border:none;background:#FDEDED;color:#DC2626;font-weight:600;font-size:12.5px;padding:9px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit;}
+.btn-logout-top:hover{background:#DC2626;color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-badge">CGY</div>
+    <div class="brand-text">
+      <div class="b1">CGY</div>
+      <div class="b2">Cakrawala Global Yaksa</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link active"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+    <a href="siswa.html" class="nav-link"><i class="fa-solid fa-users"></i> Data Siswa</a>
+    <a href="jurusan.html" class="nav-link"><i class="fa-solid fa-sitemap"></i> Jurusan</a>
+    <a href="kelas.html" class="nav-link"><i class="fa-solid fa-id-badge"></i> Kelas</a>
+    <a href="absensi.html" class="nav-link"><i class="fa-solid fa-calendar-check"></i> Absensi</a>
+
+    <div class="sidebar-section-label">Laporan &amp; Sistem</div>
+    <a href="laporan.html" class="nav-link"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+    <a href="pengaturan.html" class="nav-link"><i class="fa-solid fa-gear"></i> Pengaturan</a>
+  </nav>
+</aside>
+
+<div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+<!-- ================= MAIN WRAPPER ================= -->
+<div class="main-wrapper">
+
+  <header class="topnavbar">
+    <div class="navbar-left">
+      <button class="btn-burger" id="burgerBtn"><i class="fa-solid fa-bars"></i></button>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Cari siswa, jurusan, kelas...">
+      </div>
+    </div>
+    <div class="navbar-right">
+      <button class="icon-btn" id="btnNotifBell"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+      <button class="icon-btn" id="btnNotifMessage"><i class="fa-regular fa-envelope"></i></button>
+      <div class="profile-chip" id="profileChipBtn" style="cursor:pointer;">
+        <img id="profileFoto" src="https://i.pravatar.cc/80?img=12" alt="admin">
+        <div>
+          <div class="p-name" id="profileNama">Admin</div>
+          <div class="p-role">Administrator</div>
+        </div>
+        <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--cgy-gray-400);"></i>
+      </div>
+          <button type="button" class="btn-logout-top" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i> <span class="d-none d-sm-inline">Logout</span></button>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <div class="page-header">
+      <div>
+        <h4>Dashboard Kehadiran</h4>
+        <p id="subTanggal">Memuat data...</p>
+      </div>
+      <div class="action-buttons">
+        <span class="pagination-info align-self-center" id="infoUpdate"></span>
+        <button class="btn-cgy btn-cgy-outline" id="btnRefresh"><i class="fa-solid fa-arrows-rotate"></i><span>Refresh</span></button>
+        <a href="absensi.html" class="btn-cgy btn-cgy-soft"><i class="fa-solid fa-calendar-check"></i><span>Kelola Absensi</span></a>
+        <a href="laporan.html" class="btn-cgy btn-cgy-soft"><i class="fa-solid fa-file-export"></i><span>Laporan</span></a>
+      </div>
+    </div>
+
+    <!-- RINGKASAN HARI INI -->
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-xl">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statAktif">-</div><div class="stat-label">Siswa Aktif</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#34D399,#059669);"><i class="fa-solid fa-user-check"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statHadir">-</div><div class="stat-label">Hadir Tepat Waktu</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#FBBF24,#D97706);"><i class="fa-solid fa-user-clock"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statTerlambat">-</div><div class="stat-label">Terlambat</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statIzinSakit">-</div><div class="stat-label">Izin / Sakit</div></div>
+        </div>
+      </div>
+      <div class="col-12 col-xl">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#F87171,#DC2626);"><i class="fa-solid fa-user-xmark"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statBelum">-</div><div class="stat-label">Belum Absen</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERSENTASE + TREN -->
+    <div class="row g-3 mb-3">
+      <div class="col-lg-4">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h6>Kehadiran Hari Ini</h6><span class="panel-sub" id="subPersen">-</span></div>
+          </div>
+          <div class="panel-body">
+            <div style="position:relative;max-width:230px;margin:0 auto;">
+              <canvas id="chartHariIni" height="200"></canvas>
+              <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+                <div style="font-size:28px;font-weight:700;line-height:1;" id="persenHadir">-</div>
+                <div style="font-size:11px;color:var(--cgy-gray-400);">hadir</div>
+              </div>
+            </div>
+            <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap" style="font-size:12px;">
+              <span><span class="legend-dot" style="background:#059669;"></span>Hadir</span>
+              <span><span class="legend-dot" style="background:#D97706;"></span>Terlambat</span>
+              <span><span class="legend-dot" style="background:#7C3AED;"></span>Izin/Sakit</span>
+              <span><span class="legend-dot" style="background:#DC2626;"></span>Alpha</span>
+              <span><span class="legend-dot" style="background:#CBD5E1;"></span>Belum</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h6>Tren Kehadiran 7 Hari Terakhir</h6><span class="panel-sub">Jumlah siswa per status</span></div>
+          </div>
+          <div class="panel-body"><canvas id="chartTren" height="120"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BELUM ABSEN + TERLAMBAT -->
+    <div class="row g-3 mb-3">
+      <div class="col-lg-7">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h6>Belum Absen Hari Ini</h6><span class="panel-sub" id="subBelum">-</span></div>
+            <a href="absensi.html" class="btn-cgy btn-cgy-outline" style="padding:7px 12px;font-size:12px;">Catat Izin / Sakit / Alpha</a>
+          </div>
+          <div class="panel-body p-0" style="max-height:380px;overflow-y:auto;">
+            <table class="table table-cgy">
+              <thead><tr><th>Foto</th><th>Nama</th><th>NIS</th><th>Jurusan</th><th>Kelas</th></tr></thead>
+              <tbody id="tabelBelum"></tbody>
+            </table>
+            <div class="empty-state d-none" id="emptyBelum"><i class="fa-solid fa-circle-check"></i>Semua siswa aktif sudah tercatat hari ini.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h6>Terlambat Hari Ini</h6><span class="panel-sub" id="subTerlambat">-</span></div>
+          </div>
+          <div class="panel-body p-0" style="max-height:380px;overflow-y:auto;">
+            <table class="table table-cgy">
+              <thead><tr><th>Nama</th><th>Masuk</th><th>Keterangan</th></tr></thead>
+              <tbody id="tabelTerlambat"></tbody>
+            </table>
+            <div class="empty-state d-none" id="emptyTerlambat"><i class="fa-solid fa-thumbs-up"></i>Tidak ada yang terlambat.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PER JURUSAN + AKTIVITAS -->
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h6>Kehadiran per Jurusan</h6><span class="panel-sub">Siswa aktif yang sudah hadir hari ini</span></div>
+          </div>
+          <div class="panel-body" id="perJurusan"></div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="panel">
+          <div class="panel-header">
+            <div><h6>Aktivitas Terbaru</h6><span class="panel-sub" id="subBelumPulang">-</span></div>
+          </div>
+          <div class="panel-body" id="aktivitasContainer"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="assets/api.js"></script>
+<script>
+const currentUser = CGY.requireAuth('admin');
+CGY.setupSidebar();
+
+let chartHariIni = null, chartTren = null;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+
+function tglPanjang(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return `${hari[d.getDay()]}, ${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+function gambarChart(d) {
+  const izinSakit = d.rekap.Izin + d.rekap.Sakit;
+  const belum = d.belumAbsenJumlah;
+  const dataHariIni = [d.rekap.Hadir, d.rekap.Terlambat, izinSakit, d.rekap.Alpha, belum];
+
+  try {
+    if (!chartHariIni) {
+      chartHariIni = new Chart(document.getElementById('chartHariIni'), {
+        type: 'doughnut',
+        data: { labels: ['Hadir','Terlambat','Izin/Sakit','Alpha','Belum absen'],
+                datasets: [{ data: dataHariIni, backgroundColor: ['#059669','#D97706','#7C3AED','#DC2626','#CBD5E1'], borderWidth: 0 }] },
+        options: { responsive: true, cutout: '70%', plugins: { legend: { display: false } } }
+      });
+    } else { chartHariIni.data.datasets[0].data = dataHariIni; chartHariIni.update(); }
+
+    const labels = d.tren.map(t => { const x = new Date(t.tanggal + 'T00:00:00'); return `${hari[x.getDay()].slice(0,3)} ${x.getDate()}`; });
+    const sets = [
+      ['Hadir', '#059669', d.tren.map(t => t.Hadir)],
+      ['Terlambat', '#D97706', d.tren.map(t => t.Terlambat)],
+      ['Izin/Sakit', '#7C3AED', d.tren.map(t => t.Izin + t.Sakit)],
+      ['Alpha', '#DC2626', d.tren.map(t => t.Alpha)]
+    ];
+    if (!chartTren) {
+      chartTren = new Chart(document.getElementById('chartTren'), {
+        type: 'bar',
+        data: { labels, datasets: sets.map(([label, c, data]) => ({ label, data, backgroundColor: c, borderRadius: 4, stack: 's' })) },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Poppins', size: 11 } } } },
+          scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } }
+        }
+      });
+    } else {
+      chartTren.data.labels = labels;
+      sets.forEach(([, , data], i) => chartTren.data.datasets[i].data = data);
+      chartTren.update();
+    }
+  } catch (e) { console.warn('Grafik tidak dapat dimuat (Chart.js).', e); }
+}
+
+async function loadDashboard() {
+  const res = await CGY.get('/api/statistik/dashboard');
+  if (!res || !res.success) {
+    document.getElementById('subTanggal').textContent = 'Gagal memuat data dari server.';
+    return;
+  }
+  const d = res.data;
+  document.getElementById('subTanggal').textContent = tglPanjang(d.tanggal) + ' — pantau kehadiran siswa PKL secara langsung';
+  document.getElementById('infoUpdate').textContent = 'Diperbarui ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+
+  document.getElementById('statAktif').textContent = d.totalAktif;
+  document.getElementById('statHadir').textContent = d.rekap.Hadir;
+  document.getElementById('statTerlambat').textContent = d.rekap.Terlambat;
+  document.getElementById('statIzinSakit').textContent = d.rekap.Izin + d.rekap.Sakit;
+  document.getElementById('statBelum').textContent = d.belumAbsenJumlah;
+
+  const persen = d.totalAktif ? Math.round(d.hadirTotal / d.totalAktif * 100) : 0;
+  document.getElementById('persenHadir').textContent = persen + '%';
+  document.getElementById('subPersen').textContent = `${d.hadirTotal} dari ${d.totalAktif} siswa aktif hadir`;
+
+  // Belum absen
+  const tb = document.getElementById('tabelBelum');
+  document.getElementById('subBelum').textContent = d.belumAbsenJumlah > d.belumAbsen.length
+    ? `${d.belumAbsenJumlah} siswa (menampilkan ${d.belumAbsen.length} pertama)` : `${d.belumAbsenJumlah} siswa`;
+  document.getElementById('emptyBelum').classList.toggle('d-none', d.belumAbsen.length > 0);
+  tb.innerHTML = d.belumAbsen.map(s => `
+    <tr>
+      <td><img class="emp-avatar" src="${esc(s.foto || 'https://i.pravatar.cc/80')}"></td>
+      <td><div class="emp-name">${esc(s.nama)}</div></td>
+      <td>${esc(s.nis)}</td>
+      <td>${esc(s.nama_jurusan || '-')}</td>
+      <td>${s.tingkat ? esc(s.tingkat + ' ' + s.nama_kelas) : '-'}</td>
+    </tr>`).join('');
+
+  // Terlambat
+  document.getElementById('subTerlambat').textContent = `${d.terlambat.length} siswa`;
+  document.getElementById('emptyTerlambat').classList.toggle('d-none', d.terlambat.length > 0);
+  document.getElementById('tabelTerlambat').innerHTML = d.terlambat.map(t => `
+    <tr>
+      <td><div class="emp-name">${esc(t.nama)}</div><div class="emp-sub">${esc(t.nis)}</div></td>
+      <td>${esc((t.jam_masuk || '').slice(0, 5))}</td>
+      <td>${esc(t.keterangan || '-')}</td>
+    </tr>`).join('');
+
+  // Per jurusan
+  document.getElementById('perJurusan').innerHTML = d.perJurusan.map(j => {
+    const p = j.total ? Math.round(j.hadir / j.total * 100) : 0;
+    return `<div class="mb-3">
+      <div class="d-flex justify-content-between" style="font-size:12.8px;">
+        <span class="fw-semibold">${esc(j.nama_jurusan)}</span><span>${j.hadir}/${j.total} siswa · ${p}%</span>
+      </div>
+      <div style="height:8px;background:var(--cgy-gray-100);border-radius:8px;overflow:hidden;margin-top:6px;">
+        <div style="height:100%;width:${p}%;background:var(--cgy-blue-600);"></div>
+      </div></div>`;
+  }).join('') || '<div class="empty-state">Belum ada data jurusan.</div>';
+
+  document.getElementById('subBelumPulang').textContent = `${d.belumPulang} siswa sudah masuk tetapi belum absen pulang`;
+  gambarChart(d);
+
+  // Aktivitas
+  const akt = await CGY.get('/api/statistik/aktivitas');
+  const box = document.getElementById('aktivitasContainer');
+  if (akt && akt.success && akt.data.length) {
+    box.innerHTML = akt.data.slice(0, 6).map(a => `
+      <div class="activity-item">
+        <div class="activity-icon" style="background:#2563EB;"><i class="fa-solid fa-bell"></i></div>
+        <div><div class="activity-text">${esc(a.deskripsi)}</div>
+        <div class="activity-time">${new Date(a.created_at).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div></div>
+      </div>`).join('');
+  } else box.innerHTML = '<div class="empty-state">Belum ada aktivitas.</div>';
+}
+
+document.getElementById('btnRefresh').addEventListener('click', loadDashboard);
+loadDashboard();
+setInterval(loadDashboard, 60000); // perbarui otomatis tiap 1 menit
+</script>
+
+</body>
+</html>

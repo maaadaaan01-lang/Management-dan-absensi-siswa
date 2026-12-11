@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGY | Absensi</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<!-- Google Fonts - Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+
+<style>
+:root{
+  --cgy-navy-900:#0B1E3D;
+  --cgy-navy-800:#0F2A54;
+  --cgy-blue-700:#1D4ED8;
+  --cgy-blue-600:#2563EB;
+  --cgy-blue-500:#3B82F6;
+  --cgy-blue-100:#E8F0FE;
+  --cgy-gray-50:#F4F6FA;
+  --cgy-gray-100:#EDF0F5;
+  --cgy-gray-200:#E3E8F0;
+  --cgy-gray-400:#9AA5B5;
+  --cgy-gray-600:#5B6B82;
+  --cgy-gray-900:#1C2536;
+  --white:#FFFFFF;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-soft:0 4px 18px rgba(15,42,84,0.06);
+  --shadow-softer:0 2px 10px rgba(15,42,84,0.05);
+  --sidebar-w:264px;
+}
+
+*{box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cgy-gray-50);
+  color:var(--cgy-gray-900);
+  font-size:14.5px;
+  overflow-x:hidden;
+}
+a{text-decoration:none;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-thumb{background:var(--cgy-gray-400);border-radius:10px;}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:var(--sidebar-w);
+  background:linear-gradient(195deg,var(--cgy-navy-900) 0%, var(--cgy-navy-800) 100%);
+  color:#DCE6F7;
+  z-index:1040;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s ease;
+}
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:22px 22px 20px 22px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-brand .brand-badge{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--cgy-blue-500),var(--cgy-blue-700));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;color:#fff;
+  box-shadow:0 4px 14px rgba(37,99,235,0.5);
+  flex-shrink:0;
+}
+.sidebar-brand .brand-text{line-height:1.15;}
+.sidebar-brand .brand-text .b1{font-weight:700;font-size:15.5px;color:#fff;letter-spacing:.3px;}
+.sidebar-brand .brand-text .b2{font-size:10.5px;color:#8DA3C7;font-weight:400;}
+
+.sidebar-nav{
+  padding:18px 14px;
+  flex:1;
+  overflow-y:auto;
+}
+.sidebar-section-label{
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:#5E799F;
+  padding:10px 12px 6px;
+  font-weight:600;
+}
+.sidebar-nav .nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#B7C6E0;
+  padding:11px 14px;
+  border-radius:10px;
+  font-size:13.8px;
+  font-weight:500;
+  margin-bottom:3px;
+  transition:all .18s ease;
+  position:relative;
+}
+.sidebar-nav .nav-link i{
+  width:18px;text-align:center;font-size:15px;
+  color:#7C93BC;
+  transition:color .18s ease;
+}
+.sidebar-nav .nav-link:hover{
+  background:rgba(255,255,255,0.06);
+  color:#fff;
+}
+.sidebar-nav .nav-link:hover i{color:#fff;}
+.sidebar-nav .nav-link.active{
+  background:linear-gradient(90deg, rgba(37,99,235,0.95), rgba(59,130,246,0.75));
+  color:#fff;
+  box-shadow:0 6px 16px rgba(29,78,216,0.35);
+}
+.sidebar-nav .nav-link.active i{color:#fff;}
+.sidebar-nav .nav-link .badge-count{
+  margin-left:auto;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  font-size:10.5px;
+  padding:2px 7px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+.sidebar-footer{
+  padding:16px 14px 20px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-footer .nav-link{color:#F3B8B8;}
+.sidebar-footer .nav-link i{color:#F3B8B8;}
+.sidebar-footer .nav-link:hover{background:rgba(239,68,68,0.12);color:#fff;}
+.sidebar-footer .nav-link:hover i{color:#fff;}
+
+/* ================= MAIN WRAPPER ================= */
+.main-wrapper{
+  margin-left:var(--sidebar-w);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:margin .3s ease;
+}
+
+/* ================= NAVBAR ================= */
+.topnavbar{
+  position:sticky;top:0;z-index:1030;
+  background:var(--white);
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 26px;
+  box-shadow:var(--shadow-softer);
+}
+.navbar-left{display:flex;align-items:center;gap:16px;}
+.btn-burger{
+  display:none;
+  background:var(--cgy-gray-100);
+  border:none;width:38px;height:38px;border-radius:10px;
+  align-items:center;justify-content:center;color:var(--cgy-gray-900);
+}
+.search-box{
+  position:relative;
+  width:340px;
+}
+.search-box input{
+  width:100%;
+  padding:9px 14px 9px 38px;
+  border-radius:10px;
+  border:1px solid var(--cgy-gray-200);
+  background:var(--cgy-gray-50);
+  font-size:13.3px;
+  font-family:'Poppins',sans-serif;
+  outline:none;
+  transition:border .15s ease, box-shadow .15s ease;
+}
+.search-box input:focus{
+  border-color:var(--cgy-blue-500);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+  background:var(--white);
+}
+.search-box i{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:var(--cgy-gray-400);font-size:13px;
+}
+
+.navbar-right{display:flex;align-items:center;gap:20px;}
+.icon-btn{
+  position:relative;
+  width:40px;height:40px;
+  border-radius:10px;
+  background:var(--cgy-gray-100);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cgy-gray-600);
+  font-size:15px;
+  transition:background .15s ease;
+}
+.icon-btn:hover{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.icon-btn .dot{
+  position:absolute;top:7px;right:8px;
+  width:8px;height:8px;border-radius:50%;
+  background:#EF4444;border:2px solid var(--white);
+}
+.profile-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 12px 6px 6px;
+  border-radius:12px;
+  background:var(--cgy-gray-100);
+  cursor:pointer;
+}
+.profile-chip img{
+  width:34px;height:34px;border-radius:9px;object-fit:cover;
+}
+.profile-chip .p-name{font-size:12.8px;font-weight:600;color:var(--cgy-gray-900);line-height:1.1;}
+.profile-chip .p-role{font-size:10.6px;color:var(--cgy-gray-400);}
+
+/* ================= CONTENT ================= */
+.content{
+  padding:26px 28px 40px;
+  flex:1;
+}
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:22px;
+}
+.page-header h4{font-weight:700;margin:0 0 4px;color:var(--cgy-gray-900);}
+.page-header p{margin:0;color:var(--cgy-gray-600);font-size:13px;}
+
+.action-buttons{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-cgy{
+  border:none;border-radius:10px;
+  padding:9px 16px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  transition:all .18s ease;
+}
+.btn-cgy-primary{background:var(--cgy-blue-600);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,0.3);}
+.btn-cgy-primary:hover{background:var(--cgy-blue-700);color:#fff;}
+.btn-cgy-outline{background:var(--white);color:var(--cgy-gray-900);border:1px solid var(--cgy-gray-200);}
+.btn-cgy-outline:hover{background:var(--cgy-gray-100);}
+.btn-cgy-soft{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.btn-cgy-soft:hover{background:#D9E7FE;}
+
+/* Stat cards */
+.stat-card{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  box-shadow:var(--shadow-soft);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  height:100%;
+  border:1px solid var(--cgy-gray-100);
+  position:relative;
+  overflow:hidden;
+}
+.stat-icon{
+  width:52px;height:52px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#fff;
+  flex-shrink:0;
+}
+.stat-info .stat-value{font-size:24px;font-weight:700;color:var(--cgy-gray-900);line-height:1.2;}
+.stat-info .stat-label{font-size:12.5px;color:var(--cgy-gray-600);font-weight:500;}
+.stat-trend{
+  position:absolute;
+  top:16px;right:18px;
+  font-size:11px;font-weight:600;
+  padding:3px 8px;border-radius:20px;
+}
+.stat-trend.up{background:#E7F8EE;color:#16A34A;}
+.stat-trend.down{background:#FDEDED;color:#EF4444;}
+
+/* Panels */
+.panel{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--cgy-gray-100);
+  height:100%;
+}
+.panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;
+  border-bottom:1px solid var(--cgy-gray-100);
+}
+.panel-header h6{margin:0;font-weight:700;font-size:14.5px;color:var(--cgy-gray-900);}
+.panel-header .panel-sub{font-size:11.5px;color:var(--cgy-gray-400);}
+.panel-body{padding:18px 20px;}
+
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+/* Table */
+.table-cgy{margin:0;}
+.table-cgy thead th{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--cgy-gray-400);
+  font-weight:600;
+  border-bottom:1px solid var(--cgy-gray-100);
+  padding:10px 8px;
+  white-space:nowrap;
+}
+.table-cgy tbody td{
+  padding:12px 8px;
+  vertical-align:middle;
+  border-bottom:1px solid var(--cgy-gray-50);
+  font-size:13px;
+}
+.emp-avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;}
+.emp-name{font-weight:600;color:var(--cgy-gray-900);}
+.emp-sub{font-size:11px;color:var(--cgy-gray-400);}
+.badge-status{
+  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;
+}
+.badge-status.tetap{background:#E7F8EE;color:#16A34A;}
+.badge-status.kontrak{background:#FFF6E0;color:#D97706;}
+.badge-status.magang{background:#E8F0FE;color:#2563EB;}
+
+/* Activity */
+.activity-item{
+  display:flex;gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--cgy-gray-50);
+}
+.activity-item:last-child{border-bottom:none;}
+.activity-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;flex-shrink:0;
+}
+.activity-text{font-size:12.8px;color:var(--cgy-gray-900);font-weight:500;line-height:1.4;}
+.activity-time{font-size:11px;color:var(--cgy-gray-400);}
+
+/* Responsive */
+@media (max-width:1200px){
+  .search-box{width:230px;}
+}
+@media (max-width:991.98px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.show{transform:translateX(0);box-shadow:0 0 40px rgba(0,0,0,0.25);}
+  .main-wrapper{margin-left:0;}
+  .btn-burger{display:flex;}
+  .search-box{display:none;}
+  .profile-chip .p-role,.profile-chip .p-name{display:none;}
+}
+@media (max-width:575.98px){
+  .content{padding:18px 14px 30px;}
+  .topnavbar{padding:0 14px;}
+  .page-header{align-items:flex-start;}
+  .action-buttons .btn-cgy span{display:none;}
+  .action-buttons .btn-cgy{padding:9px 12px;}
+}
+
+.overlay-backdrop{
+  display:none;
+  position:fixed;inset:0;background:rgba(11,30,61,0.4);
+  z-index:1035;
+}
+.overlay-backdrop.show{display:block;}
+
+/* Halaman Data Siswa: form & modal */
+.form-cgy-label{font-size:12.5px;font-weight:600;color:var(--cgy-gray-900);margin-bottom:6px;display:block;}
+.form-cgy-control{
+  width:100%;padding:10px 13px;border-radius:10px;
+  border:1px solid var(--cgy-gray-200);background:var(--cgy-gray-50);
+  font-size:13.3px;font-family:'Poppins',sans-serif;outline:none;
+  transition:border .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.form-cgy-control:focus{
+  border-color:var(--cgy-blue-500);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+  background:var(--white);
+}
+.modal-content{border-radius:var(--radius-lg);border:none;}
+.modal-header{border-bottom:1px solid var(--cgy-gray-100);padding:18px 22px;}
+.modal-header .modal-title{font-weight:700;font-size:16px;}
+.modal-body{padding:20px 22px;}
+.modal-footer{border-top:1px solid var(--cgy-gray-100);padding:16px 22px;}
+.btn-icon-action{
+  width:32px;height:32px;border-radius:9px;border:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12.5px;margin-right:4px;transition:all .15s ease;
+}
+.btn-icon-edit{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.btn-icon-edit:hover{background:#D9E7FE;}
+.btn-icon-delete{background:#FDEDED;color:#EF4444;}
+.btn-icon-delete:hover{background:#FBD9D9;}
+.pagination-info{font-size:12.5px;color:var(--cgy-gray-600);}
+.empty-state{text-align:center;padding:50px 20px;color:var(--cgy-gray-400);}
+.empty-state i{font-size:40px;margin-bottom:12px;display:block;}
+.btn-logout-top{border:none;background:#FDEDED;color:#DC2626;font-weight:600;font-size:12.5px;padding:9px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit;}
+.btn-logout-top:hover{background:#DC2626;color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-badge">CGY</div>
+    <div class="brand-text">
+      <div class="b1">CGY</div>
+      <div class="b2">Cakrawala Global Yaksa</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+    <a href="siswa.html" class="nav-link"><i class="fa-solid fa-users"></i> Data Siswa</a>
+    <a href="jurusan.html" class="nav-link"><i class="fa-solid fa-sitemap"></i> Jurusan</a>
+    <a href="kelas.html" class="nav-link"><i class="fa-solid fa-id-badge"></i> Kelas</a>
+    <a href="absensi.html" class="nav-link"><i class="fa-solid fa-calendar-check"></i> Absensi</a>
+
+    <div class="sidebar-section-label">Laporan &amp; Sistem</div>
+    <a href="laporan.html" class="nav-link"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+    <a href="pengaturan.html" class="nav-link"><i class="fa-solid fa-gear"></i> Pengaturan</a>
+  </nav>
+</aside>
+
+<div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+<!-- ================= MAIN WRAPPER ================= -->
+<div class="main-wrapper">
+
+  <!-- NAVBAR -->
+  <header class="topnavbar">
+    <div class="navbar-left">
+      <button class="btn-burger" id="burgerBtn"><i class="fa-solid fa-bars"></i></button>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Cari siswa, jurusan, kelas...">
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <button class="icon-btn" id="btnNotifBell"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+      <button class="icon-btn" id="btnNotifMessage"><i class="fa-regular fa-envelope"></i></button>
+      <div class="profile-chip" id="profileChipBtn" style="cursor:pointer;">
+        <img id="profileFoto" src="https://i.pravatar.cc/80?img=12" alt="admin">
+        <div>
+          <div class="p-name" id="profileNama">Reza Pratama</div>
+          <div class="p-role">Administrator</div>
+        </div>
+        <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--cgy-gray-400);"></i>
+      </div>
+          <button type="button" class="btn-logout-top" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i> <span class="d-none d-sm-inline">Logout</span></button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="page-header">
+      <div>
+        <h4>Absensi</h4>
+        <p>Pantau dan kelola data kehadiran siswa</p>
+      </div>
+      <div class="action-buttons">
+        <button class="btn-cgy btn-cgy-outline" id="btnRefreshAbsensi"><i class="fa-solid fa-arrows-rotate"></i><span>Refresh Data</span></button>
+        <button class="btn-cgy btn-cgy-primary" id="btnTambahAlpha"><i class="fa-solid fa-user-xmark"></i><span>Tambah Siswa Alpha</span></button>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#34D399,#059669);"><i class="fa-solid fa-user-check"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statHadir">0</div><div class="stat-label">Hadir</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#FBBF24,#D97706);"><i class="fa-solid fa-user-clock"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statTerlambat">0</div><div class="stat-label">Terlambat</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#3B82F6,#1D4ED8);"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statIzinSakit">0</div><div class="stat-label">Izin / Sakit</div></div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:linear-gradient(135deg,#F87171,#DC2626);"><i class="fa-solid fa-user-xmark"></i></div>
+          <div class="stat-info"><div class="stat-value" id="statAlpha">0</div><div class="stat-label">Alpha</div></div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="nav nav-pills mb-3 gap-1" id="tabsAdmin">
+      <li class="nav-item"><button class="nav-link active" data-tab="riwayat" style="font-size:13px;font-weight:600;">Riwayat Absensi</button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="izin" style="font-size:13px;font-weight:600;">Pengajuan Izin / Sakit <span class="badge bg-danger ms-1 d-none" id="badgeIzin">0</span></button></li>
+      <li class="nav-item"><button class="nav-link" data-tab="koreksi" style="font-size:13px;font-weight:600;">Koreksi Absen <span class="badge bg-danger ms-1 d-none" id="badgeKoreksi">0</span></button></li>
+    </ul>
+
+    <!-- TAB RIWAYAT -->
+    <div class="panel tab-pane-cgy" id="tab-riwayat">
+      <div class="panel-header">
+        <div>
+          <h6>Riwayat Absensi</h6>
+          <span class="panel-sub" id="panelSubInfo">Memuat data...</span>
+        </div>
+        <input type="date" class="form-cgy-control" id="filterTanggal" style="width:auto;">
+      </div>
+      <div class="panel-body p-0">
+        <div class="table-responsive">
+          <table class="table table-cgy">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Nama</th>
+                <th>NIS</th>
+                <th>Tanggal</th>
+                <th>Masuk</th>
+                <th>Istirahat</th>
+                <th>Pulang</th>
+                <th>Status</th>
+                <th>Keterangan</th>
+                <th>Selfie</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelAbsensiBody"></tbody>
+          </table>
+        </div>
+        <div class="empty-state d-none" id="emptyState">
+          <i class="fa-solid fa-calendar-xmark"></i>
+          Tidak ada data absensi untuk tanggal ini.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB IZIN -->
+    <div class="panel tab-pane-cgy d-none" id="tab-izin">
+      <div class="panel-header">
+        <div><h6>Pengajuan Izin / Sakit</h6><span class="panel-sub">Setujui atau tolak pengajuan siswa</span></div>
+        <select class="form-cgy-control" id="filterStatusIzin" style="width:auto;">
+          <option value="Menunggu">Menunggu</option><option value="">Semua</option><option value="Disetujui">Disetujui</option><option value="Ditolak">Ditolak</option>
+        </select>
+      </div>
+      <div class="panel-body p-0"><div class="table-responsive">
+        <table class="table table-cgy">
+          <thead><tr><th>Siswa</th><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="tabelIzin"></tbody>
+        </table></div>
+        <div class="empty-state d-none" id="emptyIzin"><i class="fa-solid fa-inbox"></i>Tidak ada pengajuan.</div>
+      </div>
+    </div>
+
+    <!-- TAB KOREKSI -->
+    <div class="panel tab-pane-cgy d-none" id="tab-koreksi">
+      <div class="panel-header">
+        <div><h6>Koreksi Absen</h6><span class="panel-sub">Pengajuan koreksi jam masuk/pulang (lupa tap)</span></div>
+        <select class="form-cgy-control" id="filterStatusKoreksi" style="width:auto;">
+          <option value="Menunggu">Menunggu</option><option value="">Semua</option><option value="Disetujui">Disetujui</option><option value="Ditolak">Ditolak</option>
+        </select>
+      </div>
+      <div class="panel-body p-0"><div class="table-responsive">
+        <table class="table table-cgy">
+          <thead><tr><th>Siswa</th><th>Tanggal</th><th>Masuk</th><th>Pulang</th><th>Kategori</th><th>Detail</th><th>Foto</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="tabelKoreksi"></tbody>
+        </table></div>
+        <div class="empty-state d-none" id="emptyKoreksi"><i class="fa-solid fa-inbox"></i>Tidak ada pengajuan.</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ================= MODAL EDIT KETERANGAN ALPHA ================= -->
+<div class="modal fade" id="modalAbsensi" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <form id="formAbsensi">
+      <div class="modal-header"><h5 class="modal-title">Edit Keterangan Alpha</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <input type="hidden" id="absensiId">
+        <div class="mb-3" style="background:var(--cgy-gray-50);border-radius:10px;padding:10px 14px;">
+          <div style="font-size:12.5px;font-weight:600;" id="infoNamaSiswaAbsensi">-</div>
+          <div style="font-size:11.5px;color:var(--cgy-gray-400);" id="infoTanggalAbsensi">-</div>
+        </div>
+        <label class="form-cgy-label">Keterangan</label>
+        <input type="text" class="form-cgy-control" id="inputKeteranganAbsensi" maxlength="255" placeholder="Catatan (opsional)">
+        <div class="alert alert-light py-2 px-3 mt-3 mb-0 border" style="font-size:11.5px;color:var(--cgy-gray-600);">
+          <i class="fa-solid fa-lock text-secondary me-1"></i> Admin tidak dapat mengubah status menjadi Hadir, Terlambat, Izin, atau Sakit. Siswa yang sudah hadir terkunci.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cgy btn-cgy-outline" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" class="btn-cgy btn-cgy-primary" id="btnSimpanAbsensi"><i class="fa-solid fa-floppy-disk"></i><span>Simpan</span></button>
+      </div>
+    </form>
+  </div></div>
+</div>
+
+<!-- ================= MODAL TAMBAH ALPHA ================= -->
+<div class="modal fade" id="modalAlpha" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+    <form id="formAlpha">
+      <div class="modal-header"><h5 class="modal-title">Tambah Siswa Alpha</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="alert alert-light border py-2 px-3" style="font-size:11.5px;color:var(--cgy-gray-600);">
+          <i class="fa-solid fa-circle-info text-primary me-1"></i> Admin hanya dapat menambahkan siswa <b>tidak hadir (Alpha)</b>. Status Hadir, Terlambat, Izin, dan Sakit dicatat dari absen &amp; pengajuan siswa sendiri.
+        </div>
+        <label class="form-cgy-label">Tanggal</label>
+        <input type="date" class="form-cgy-control mb-3" id="alphaTanggal" required>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <label class="form-cgy-label m-0">Siswa yang belum tercatat</label>
+          <label style="font-size:12px;"><input type="checkbox" id="alphaSemua"> Pilih semua</label>
+        </div>
+        <div id="alphaDaftar" style="max-height:240px;overflow-y:auto;border:1px solid var(--cgy-gray-200);border-radius:10px;padding:6px 12px;"></div>
+        <label class="form-cgy-label mt-3">Keterangan (opsional)</label>
+        <input type="text" class="form-cgy-control" id="alphaKeterangan" maxlength="255" placeholder="Contoh: Tidak ada kabar">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cgy btn-cgy-outline" data-bs-dismiss="modal">Batal</button>
+        <button type="submit" class="btn-cgy btn-cgy-primary" id="btnSimpanAlpha"><i class="fa-solid fa-floppy-disk"></i><span>Catat Alpha</span></button>
+      </div>
+    </form>
+  </div></div>
+</div>
+
+<!-- ================= MODAL FOTO SELFIE ================= -->
+<div class="modal fade" id="modalFoto" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="judulFoto">Selfie Absensi</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body"><div class="row g-3" id="isiFoto"></div></div>
+  </div></div>
+</div>
+
+<!-- ================= MODAL KEPUTUSAN PENGAJUAN ================= -->
+<div class="modal fade" id="modalKeputusan" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+    <div class="modal-header"><h5 class="modal-title" id="judulKeputusan">Setujui pengajuan</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body">
+      <div id="ringkasKeputusan" style="font-size:12.8px;margin-bottom:12px;"></div>
+      <label class="form-cgy-label">Catatan untuk siswa (opsional)</label>
+      <input type="text" class="form-cgy-control" id="catatanKeputusan" maxlength="255">
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-cgy btn-cgy-outline" data-bs-dismiss="modal">Batal</button>
+      <button type="button" class="btn-cgy btn-cgy-primary" id="btnKonfirmKeputusan">Ya</button>
+    </div>
+  </div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="assets/api.js"></script>
+<script>
+const currentUser = CGY.requireAuth('admin');
+CGY.setupSidebar();
+
+const modalAbsensi = new bootstrap.Modal(document.getElementById('modalAbsensi'));
+const modalAlpha = new bootstrap.Modal(document.getElementById('modalAlpha'));
+const modalFoto = new bootstrap.Modal(document.getElementById('modalFoto'));
+const modalKeputusan = new bootstrap.Modal(document.getElementById('modalKeputusan'));
+const statusClass = { Hadir: 'tetap', Terlambat: 'kontrak', Izin: 'magang', Sakit: 'magang', Alpha: '', Menunggu: 'kontrak', Disetujui: 'tetap', Ditolak: '' };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function tglLengkap(iso) {
+  if (!iso) return '-';
+  const d = new Date(String(iso).slice(0, 10) + 'T00:00:00');
+  return `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+}
+function formatTanggal(dateStr) {
+  if (!dateStr) return '-';
+  const b = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const d = new Date(String(dateStr).slice(0, 10) + 'T00:00:00');
+  return `${d.getDate()} ${b[d.getMonth()]} ${d.getFullYear()}`;
+}
+const hhmm = t => t ? String(t).slice(0, 5) : '-';
+
+// Tanggal lokal hari ini (bukan UTC)
+function hariIniLokal() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+$('filterTanggal').value = hariIniLokal();
+
+// ============ TAB ============
+document.querySelectorAll('#tabsAdmin [data-tab]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('#tabsAdmin .nav-link').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-pane-cgy').forEach(p => p.classList.add('d-none'));
+  $('tab-' + btn.dataset.tab).classList.remove('d-none');
+}));
+
+// ============ RIWAYAT ============
+let daftarAbsensi = [];
+function sudahHadir(a) { return !!a.jam_masuk || a.status === 'Hadir' || a.status === 'Terlambat'; }
+
+async function loadAbsensi() {
+  const tanggal = $('filterTanggal').value;
+  const res = await CGY.get(`/api/absensi?tanggal=${tanggal}`);
+  const tbody = $('tabelAbsensiBody');
+  if (!res || !res.success) { $('panelSubInfo').textContent = 'Gagal memuat data absensi.'; return; }
+
+  const data = res.data;
+  daftarAbsensi = data;
+  $('panelSubInfo').textContent = `${data.length} catatan pada ${formatTanggal(tanggal)}`;
+  $('statHadir').textContent = data.filter(a => a.status === 'Hadir').length;
+  $('statTerlambat').textContent = data.filter(a => a.status === 'Terlambat').length;
+  $('statIzinSakit').textContent = data.filter(a => a.status === 'Izin' || a.status === 'Sakit').length;
+  $('statAlpha').textContent = data.filter(a => a.status === 'Alpha').length;
+
+  $('emptyState').classList.toggle('d-none', data.length > 0);
+  tbody.innerHTML = data.map(a => {
+    const adaFoto = ['masuk','mulai_istirahat','selesai_istirahat','pulang'].some(j => a['ada_foto_' + j]);
+    let aksi;
+    if (sudahHadir(a)) aksi = '<span class="btn-icon-action" style="background:var(--cgy-gray-100);color:var(--cgy-gray-400);cursor:not-allowed;" title="Siswa sudah hadir, data terkunci"><i class="fa-solid fa-lock"></i></span>';
+    else if (a.status === 'Alpha') aksi = `<button class="btn-icon-action btn-icon-edit" title="Edit keterangan" onclick="bukaEditAbsensi(${a.id})"><i class="fa-solid fa-pen"></i></button>`;
+    else aksi = '<span class="btn-icon-action" style="background:var(--cgy-gray-100);color:var(--cgy-gray-400);cursor:not-allowed;" title="Berasal dari pengajuan siswa"><i class="fa-solid fa-lock"></i></span>';
+    return `
+    <tr>
+      <td><img class="emp-avatar" src="${esc(a.foto || 'https://i.pravatar.cc/80')}"></td>
+      <td><div class="emp-name">${esc(a.nama)}</div></td>
+      <td>${esc(a.nis)}</td>
+      <td>${formatTanggal(a.tanggal)}</td>
+      <td>${hhmm(a.jam_masuk)}</td>
+      <td>${a.jam_mulai_istirahat ? hhmm(a.jam_mulai_istirahat) + ' – ' + hhmm(a.jam_selesai_istirahat) : '-'}</td>
+      <td>${hhmm(a.jam_keluar)}</td>
+      <td><span class="badge-status ${statusClass[a.status] || ''}">${a.status}</span></td>
+      <td>${esc(a.keterangan || '-')}</td>
+      <td>${adaFoto ? `<button class="btn-icon-action btn-icon-edit" title="Lihat selfie" onclick="lihatFoto(${a.id})"><i class="fa-solid fa-camera"></i></button>` : '-'}</td>
+      <td>${aksi}</td>
+    </tr>`;
+  }).join('');
+}
+
+function bukaEditAbsensi(id) {
+  const a = daftarAbsensi.find(x => x.id === id);
+  if (!a || a.status !== 'Alpha' || a.jam_masuk) return;
+  $('absensiId').value = a.id;
+  $('infoNamaSiswaAbsensi').textContent = `${a.nama} (${a.nis})`;
+  $('infoTanggalAbsensi').textContent = tglLengkap(a.tanggal);
+  $('inputKeteranganAbsensi').value = a.keterangan || '';
+  modalAbsensi.show();
+}
+
+$('formAbsensi').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('btnSimpanAbsensi'); btn.disabled = true;
+  const res = await CGY.put(`/api/absensi/${$('absensiId').value}`, { keterangan: $('inputKeteranganAbsensi').value.trim() });
+  btn.disabled = false;
+  if (res && res.success) { modalAbsensi.hide(); CGY.toast(res.message); loadAbsensi(); }
+  else alert(res?.message || 'Gagal menyimpan.');
+});
+
+// ============ SELFIE ============
+async function lihatFoto(id) {
+  const a = daftarAbsensi.find(x => x.id === id); if (!a) return;
+  $('judulFoto').textContent = `Selfie ${a.nama} — ${formatTanggal(a.tanggal)}`;
+  const label = { masuk: 'Absen masuk', mulai_istirahat: 'Mulai istirahat', selesai_istirahat: 'Selesai istirahat', pulang: 'Absen pulang' };
+  const jam = { masuk: a.jam_masuk, mulai_istirahat: a.jam_mulai_istirahat, selesai_istirahat: a.jam_selesai_istirahat, pulang: a.jam_keluar };
+  const box = $('isiFoto'); box.innerHTML = '';
+  for (const j of Object.keys(label)) {
+    if (!a['ada_foto_' + j]) continue;
+    const col = document.createElement('div'); col.className = 'col-6 col-md-3 text-center';
+    col.innerHTML = `<div style="font-size:12px;font-weight:600;margin-bottom:6px;">${label[j]} · ${hhmm(jam[j])}</div><div class="text-muted" style="font-size:12px;">Memuat...</div>`;
+    box.appendChild(col);
+    fetch(`/api/absensi/foto/${id}/${j}`, { headers: { Authorization: 'Bearer ' + CGY.getToken() } })
+      .then(r => r.ok ? r.blob() : Promise.reject())
+      .then(b => { col.lastChild.outerHTML = `<img src="${URL.createObjectURL(b)}" style="width:100%;border-radius:10px;border:1px solid var(--cgy-gray-200);">`; })
+      .catch(() => { col.lastChild.textContent = 'Foto tidak tersedia'; });
+  }
+  modalFoto.show();
+}
+
+// ============ TAMBAH ALPHA ============
+$('btnTambahAlpha').addEventListener('click', () => {
+  $('alphaTanggal').value = hariIniLokal();
+  $('alphaTanggal').max = hariIniLokal();
+  $('alphaKeterangan').value = ''; $('alphaSemua').checked = false;
+  muatBelumAbsen();
+  modalAlpha.show();
+});
+$('alphaTanggal').addEventListener('change', muatBelumAbsen);
+$('alphaSemua').addEventListener('change', e => document.querySelectorAll('.cb-alpha').forEach(c => c.checked = e.target.checked));
+
+async function muatBelumAbsen() {
+  const box = $('alphaDaftar');
+  box.innerHTML = '<div class="text-muted py-2" style="font-size:12.5px;">Memuat...</div>';
+  const res = await CGY.get(`/api/absensi/belum?tanggal=${$('alphaTanggal').value}`);
+  if (!res || !res.success) { box.innerHTML = '<div class="text-danger py-2" style="font-size:12.5px;">Gagal memuat daftar.</div>'; return; }
+  box.innerHTML = res.data.length ? res.data.map(s => `
+    <label class="d-flex align-items-center gap-2 py-1" style="font-size:13px;cursor:pointer;">
+      <input type="checkbox" class="cb-alpha" value="${s.id}">
+      <span>${esc(s.nama)} <span class="text-muted">· ${esc(s.nis)}${s.tingkat ? ' · ' + esc(s.tingkat + ' ' + s.nama_kelas) : ''}</span></span>
+    </label>`).join('') : '<div class="text-muted py-2" style="font-size:12.5px;">Semua siswa aktif sudah memiliki catatan pada tanggal ini.</div>';
+}
+
+$('formAlpha').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const ids = [...document.querySelectorAll('.cb-alpha:checked')].map(c => Number(c.value));
+  if (!ids.length) { alert('Pilih minimal satu siswa.'); return; }
+  const btn = $('btnSimpanAlpha'); btn.disabled = true;
+  const res = await CGY.post('/api/absensi', { tanggal: $('alphaTanggal').value, siswa_ids: ids, status: 'Alpha', keterangan: $('alphaKeterangan').value.trim() });
+  btn.disabled = false;
+  if (res && res.success) {
+    modalAlpha.hide(); CGY.toast(res.message);
+    $('filterTanggal').value = $('alphaTanggal').value;
+    loadAbsensi();
+  } else alert(res?.message || 'Gagal mencatat Alpha.');
+});
+
+// ============ PENGAJUAN IZIN & KOREKSI ============
+let dataIzin = [], dataKoreksi = [];
+async function muatIzin() {
+  const st = $('filterStatusIzin').value;
+  const res = await CGY.get('/api/pengajuan/izin' + (st ? `?status=${st}` : ''));
+  if (!res || !res.success) return;
+  dataIzin = res.data;
+  $('emptyIzin').classList.toggle('d-none', dataIzin.length > 0);
+  $('tabelIzin').innerHTML = dataIzin.map(p => `
+    <tr>
+      <td><div class="emp-name">${esc(p.nama)}</div><div class="emp-sub">${esc(p.nis)}</div></td>
+      <td>${tglLengkap(p.tanggal)}</td>
+      <td><span class="badge-status ${statusClass[p.kategori]}">${p.kategori}</span></td>
+      <td style="max-width:260px;">${esc(p.keterangan)}</td>
+      <td><span class="badge-status ${statusClass[p.status]}">${p.status}</span>${p.catatan_admin ? `<div class="emp-sub">${esc(p.catatan_admin)}</div>` : ''}</td>
+      <td>${p.status === 'Menunggu' ? `
+        <button class="btn-icon-action btn-icon-edit" title="Setujui" onclick="keputusan('izin',${p.id},'setuju')"><i class="fa-solid fa-check"></i></button>
+        <button class="btn-icon-action btn-icon-delete" title="Tolak" onclick="keputusan('izin',${p.id},'tolak')"><i class="fa-solid fa-xmark"></i></button>` : '-'}</td>
+    </tr>`).join('');
+  hitungBadge();
+}
+async function muatKoreksi() {
+  const st = $('filterStatusKoreksi').value;
+  const res = await CGY.get('/api/pengajuan/koreksi' + (st ? `?status=${st}` : ''));
+  if (!res || !res.success) return;
+  dataKoreksi = res.data;
+  $('emptyKoreksi').classList.toggle('d-none', dataKoreksi.length > 0);
+  $('tabelKoreksi').innerHTML = dataKoreksi.map(p => `
+    <tr>
+      <td><div class="emp-name">${esc(p.nama)}</div><div class="emp-sub">${esc(p.nis)}</div></td>
+      <td>${tglLengkap(p.tanggal)}</td>
+      <td>${hhmm(p.jam_masuk)}</td>
+      <td>${hhmm(p.jam_pulang)}</td>
+      <td>${esc(p.kategori)}</td>
+      <td style="max-width:240px;">${esc(p.detail)}</td>
+      <td>${p.ada_foto ? `<button class="btn-icon-action btn-icon-edit" title="Lihat foto bukti" onclick="lihatFotoKoreksi(${p.id})"><i class="fa-solid fa-image"></i></button>` : '-'}</td>
+      <td><span class="badge-status ${statusClass[p.status]}">${p.status}</span>${p.catatan_admin ? `<div class="emp-sub">${esc(p.catatan_admin)}</div>` : ''}</td>
+      <td>${p.status === 'Menunggu' ? `
+        <button class="btn-icon-action btn-icon-edit" title="Setujui" onclick="keputusan('koreksi',${p.id},'setuju')"><i class="fa-solid fa-check"></i></button>
+        <button class="btn-icon-action btn-icon-delete" title="Tolak" onclick="keputusan('koreksi',${p.id},'tolak')"><i class="fa-solid fa-xmark"></i></button>` : '-'}</td>
+    </tr>`).join('');
+  hitungBadge();
+}
+async function hitungBadge() {
+  const [i, k] = await Promise.all([CGY.get('/api/pengajuan/izin?status=Menunggu'), CGY.get('/api/pengajuan/koreksi?status=Menunggu')]);
+  [['badgeIzin', i], ['badgeKoreksi', k]].forEach(([id, r]) => {
+    const n = r && r.success ? r.data.length : 0;
+    $(id).textContent = n; $(id).classList.toggle('d-none', n === 0);
+  });
+}
+$('filterStatusIzin').addEventListener('change', muatIzin);
+$('filterStatusKoreksi').addEventListener('change', muatKoreksi);
+
+async function lihatFotoKoreksi(id) {
+  const p = dataKoreksi.find(x => x.id === id); if (!p) return;
+  $('judulFoto').textContent = `Foto bukti koreksi ${p.nama} — ${formatTanggal(p.tanggal)}`;
+  const box = $('isiFoto');
+  box.innerHTML = '<div class="col-12 text-center text-muted" style="font-size:12px;">Memuat...</div>';
+  modalFoto.show();
+  try {
+    const r = await fetch(`/api/pengajuan/koreksi/${id}/foto`, { headers: { Authorization: 'Bearer ' + CGY.getToken() } });
+    if (!r.ok) throw 0;
+    const url = URL.createObjectURL(await r.blob());
+    box.innerHTML = `<div class="col-12 text-center"><img src="${url}" style="max-width:100%;max-height:70vh;border-radius:10px;border:1px solid var(--cgy-gray-200);"></div>`;
+  } catch (e) { box.innerHTML = '<div class="col-12 text-center text-muted">Foto tidak tersedia.</div>'; }
+}
+
+let keputusanAktif = null;
+function keputusan(jenis, id, aksi) {
+  const p = (jenis === 'izin' ? dataIzin : dataKoreksi).find(x => x.id === id); if (!p) return;
+  keputusanAktif = { jenis, id, aksi };
+  $('judulKeputusan').textContent = (aksi === 'setuju' ? 'Setujui ' : 'Tolak ') + (jenis === 'izin' ? `pengajuan ${p.kategori.toLowerCase()}` : 'koreksi absen');
+  $('ringkasKeputusan').innerHTML = `<b>${esc(p.nama)}</b> — ${tglLengkap(p.tanggal)}<br><span class="text-muted">${esc(jenis === 'izin' ? p.keterangan : `${hhmm(p.jam_masuk)}–${hhmm(p.jam_pulang)} · ${p.kategori}: ${p.detail}`)}</span>`;
+  $('catatanKeputusan').value = '';
+  if (jenis === 'koreksi' && p.ada_foto) {
+    const kotak = document.createElement('div'); kotak.className = 'mt-2 text-center'; kotak.textContent = 'Memuat foto bukti...';
+    $('ringkasKeputusan').appendChild(kotak);
+    fetch(`/api/pengajuan/koreksi/${id}/foto`, { headers: { Authorization: 'Bearer ' + CGY.getToken() } })
+      .then(r => r.ok ? r.blob() : Promise.reject())
+      .then(b => { kotak.innerHTML = `<img src="${URL.createObjectURL(b)}" style="max-width:100%;max-height:45vh;border-radius:10px;border:1px solid var(--cgy-gray-200);">`; })
+      .catch(() => { kotak.textContent = 'Foto bukti tidak tersedia.'; });
+  }
+  $('btnKonfirmKeputusan').textContent = aksi === 'setuju' ? 'Ya, Setujui' : 'Ya, Tolak';
+  modalKeputusan.show();
+}
+$('btnKonfirmKeputusan').addEventListener('click', async () => {
+  if (!keputusanAktif) return;
+  const { jenis, id, aksi } = keputusanAktif;
+  const btn = $('btnKonfirmKeputusan'); btn.disabled = true;
+  const res = await CGY.put(`/api/pengajuan/${jenis}/${id}/${aksi}`, { catatan: $('catatanKeputusan').value.trim() });
+  btn.disabled = false;
+  if (res && res.success) {
+    modalKeputusan.hide(); CGY.toast(res.message);
+    muatIzin(); muatKoreksi(); loadAbsensi();
+  } else alert(res?.message || 'Gagal memproses pengajuan.');
+});
+
+$('filterTanggal').addEventListener('change', loadAbsensi);
+$('btnRefreshAbsensi').addEventListener('click', () => { loadAbsensi(); muatIzin(); muatKoreksi(); });
+
+loadAbsensi(); muatIzin(); muatKoreksi();
+</script>
+
+</body>
+</html>

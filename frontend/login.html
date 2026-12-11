@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGY | Masuk ke Sistem</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cgy-navy-900:#0B1E3D;
+  --cgy-navy-800:#0F2A54;
+  --cgy-blue-700:#1D4ED8;
+  --cgy-blue-600:#2563EB;
+  --cgy-blue-500:#3B82F6;
+  --cgy-blue-100:#E8F0FE;
+  --cgy-gray-50:#F4F6FA;
+  --cgy-gray-100:#EDF0F5;
+  --cgy-gray-200:#E3E8F0;
+  --cgy-gray-400:#9AA5B5;
+  --cgy-gray-600:#5B6B82;
+  --cgy-gray-900:#1C2536;
+  --white:#FFFFFF;
+  --radius-lg:18px;
+  --radius-md:12px;
+  --shadow-soft:0 10px 34px rgba(15,42,84,0.10);
+}
+
+*{box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  color:var(--cgy-gray-900);
+  background:var(--cgy-gray-50);
+  min-height:100vh;
+  font-size:14.5px;
+}
+
+.login-shell{
+  min-height:100vh;
+  display:flex;
+}
+
+/* ============ LEFT BRAND PANEL ============ */
+.brand-panel{
+  position:relative;
+  flex:1.05;
+  background:linear-gradient(200deg,var(--cgy-navy-900) 0%, var(--cgy-navy-800) 55%, #123061 100%);
+  color:#fff;
+  padding:56px 60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+}
+.brand-panel::before{
+  content:"";
+  position:absolute;
+  width:520px;height:520px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(59,130,246,0.28) 0%, rgba(59,130,246,0) 70%);
+  top:-180px;right:-160px;
+}
+.brand-panel::after{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(59,130,246,0.18) 0%, rgba(59,130,246,0) 70%);
+  bottom:-160px;left:-120px;
+}
+.brand-top{position:relative;z-index:2;display:flex;align-items:center;gap:14px;}
+.brand-badge-lg{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--cgy-blue-500),var(--cgy-blue-700));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:17px;color:#fff;
+  box-shadow:0 6px 18px rgba(37,99,235,0.5);
+}
+.brand-top .bt-text .bt1{font-weight:700;font-size:18px;letter-spacing:.4px;}
+.brand-top .bt-text .bt2{font-size:11.5px;color:#8DA3C7;}
+
+.brand-mid{position:relative;z-index:2;max-width:440px;}
+.brand-mid h2{font-weight:700;font-size:32px;line-height:1.28;margin-bottom:16px;}
+.brand-mid h2 span{color:#7FB0FF;}
+.brand-mid p{color:#B7C6E0;font-size:14px;line-height:1.7;}
+
+.brand-feature-list{list-style:none;padding:0;margin:28px 0 0;position:relative;z-index:2;}
+.brand-feature-list li{
+  display:flex;align-items:center;gap:12px;
+  padding:9px 0;
+  font-size:13.3px;color:#D6E1F5;
+}
+.brand-feature-list li i{
+  width:30px;height:30px;border-radius:9px;
+  background:rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;
+  color:#7FB0FF;font-size:13px;flex-shrink:0;
+}
+
+.brand-bottom{position:relative;z-index:2;font-size:11.5px;color:#5E799F;}
+
+/* ============ RIGHT FORM PANEL ============ */
+.form-panel{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px 24px;
+  background:var(--white);
+}
+.login-card{
+  width:100%;
+  max-width:420px;
+}
+.login-card .lc-head{margin-bottom:26px;}
+.login-card .lc-head h3{font-weight:700;margin-bottom:6px;}
+.login-card .lc-head p{color:var(--cgy-gray-600);font-size:13.3px;margin:0;}
+
+/* Role switch */
+.role-switch{
+  display:flex;
+  background:var(--cgy-gray-100);
+  border-radius:12px;
+  padding:5px;
+  margin-bottom:26px;
+  gap:5px;
+}
+.role-switch input{display:none;}
+.role-switch label{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 8px;
+  border-radius:9px;
+  font-size:13px;font-weight:600;
+  color:var(--cgy-gray-600);
+  cursor:pointer;
+  transition:all .18s ease;
+}
+.role-switch input:checked + label{
+  background:var(--white);
+  color:var(--cgy-blue-700);
+  box-shadow:0 3px 10px rgba(15,42,84,0.08);
+}
+.role-switch label i{font-size:13px;}
+
+.form-label-cgy{
+  font-size:12.5px;font-weight:600;color:var(--cgy-gray-900);
+  margin-bottom:6px;display:block;
+}
+.input-wrap{position:relative;margin-bottom:18px;}
+.input-wrap i.icon-left{
+  position:absolute;left:14px;top:50%;transform:translateY(-50%);
+  color:var(--cgy-gray-400);font-size:14px;
+}
+.input-wrap input{
+  width:100%;
+  padding:12px 14px 12px 40px;
+  border-radius:10px;
+  border:1px solid var(--cgy-gray-200);
+  background:var(--cgy-gray-50);
+  font-size:13.5px;
+  font-family:'Poppins',sans-serif;
+  outline:none;
+  transition:border .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.input-wrap input:focus{
+  border-color:var(--cgy-blue-500);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+  background:var(--white);
+}
+.input-wrap .toggle-pass{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--cgy-gray-400);font-size:13.5px;cursor:pointer;
+  background:none;border:none;
+}
+
+.row-between{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:22px;font-size:12.8px;
+}
+.form-check-input:checked{background-color:var(--cgy-blue-600);border-color:var(--cgy-blue-600);}
+.link-forgot{color:var(--cgy-blue-600);font-weight:600;}
+.link-forgot:hover{color:var(--cgy-blue-700);}
+
+.btn-login{
+  width:100%;
+  border:none;border-radius:11px;
+  padding:12.5px 16px;
+  font-size:14px;font-weight:600;color:#fff;
+  background:linear-gradient(135deg,var(--cgy-blue-600),var(--cgy-blue-700));
+  box-shadow:0 8px 20px rgba(37,99,235,0.32);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .18s ease;
+}
+.btn-login:hover{filter:brightness(1.05);color:#fff;}
+
+.divider-cgy{
+  display:flex;align-items:center;gap:12px;
+  margin:24px 0;color:var(--cgy-gray-400);font-size:11.5px;
+}
+.divider-cgy::before,.divider-cgy::after{
+  content:"";flex:1;height:1px;background:var(--cgy-gray-200);
+}
+
+.helper-text{text-align:center;font-size:12.8px;color:var(--cgy-gray-600);}
+.helper-text a{color:var(--cgy-blue-600);font-weight:600;}
+
+.alert-role{
+  display:flex;gap:10px;align-items:flex-start;
+  background:var(--cgy-blue-100);
+  border-radius:10px;
+  padding:11px 13px;
+  font-size:12px;color:var(--cgy-blue-700);
+  margin-bottom:20px;
+}
+.alert-role i{margin-top:2px;}
+
+/* Tombol gaya CGY untuk footer modal (Lupa Sandi, Konfirmasi, dll) */
+.btn-cgy{
+  border:none;border-radius:9px;
+  padding:9px 18px;
+  font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:all .15s ease;
+  font-family:'Poppins',sans-serif;
+}
+.btn-cgy-primary{
+  background:linear-gradient(135deg,var(--cgy-blue-600),var(--cgy-blue-700));
+  color:#fff;
+  box-shadow:0 6px 16px rgba(37,99,235,0.28);
+}
+.btn-cgy-primary:hover{filter:brightness(1.05);color:#fff;}
+.btn-cgy-outline{
+  background:var(--white);
+  color:var(--cgy-gray-600);
+  border:1px solid var(--cgy-gray-200);
+}
+.btn-cgy-outline:hover{background:var(--cgy-gray-100);}
+
+/* Modal konfirmasi Ya/Tidak */
+.icon-confirm-circle{
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin:4px auto 16px;
+  font-size:22px;
+}
+.icon-confirm-circle.is-warning{background:#FFF4E5;color:#D97706;}
+.icon-confirm-circle.is-danger{background:#FDEDED;color:#DC2626;}
+
+@media (max-width:991.98px){
+  .brand-panel{display:none;}
+  .form-panel{flex:1;}
+}
+</style>
+</head>
+<body>
+
+<div class="login-shell">
+
+  <!-- ============ LEFT BRAND PANEL ============ -->
+  <div class="brand-panel">
+    <div class="brand-top">
+      <div class="brand-badge-lg">CGY</div>
+      <div class="bt-text">
+        <div class="bt1">CGY</div>
+        <div class="bt2">Cakrawala Global Yaksa</div>
+      </div>
+    </div>
+
+    <div class="brand-mid">
+      <h2>Kelola data siswa <span>lebih rapi</span>, lebih cepat.</h2>
+      <p>Sistem Informasi Data Siswa membantu pihak sekolah/tempat magang dan seluruh siswa mengakses data, absensi, dan laporan dalam satu platform yang aman.</p>
+
+      <ul class="brand-feature-list">
+        <li><i class="fa-solid fa-shield-halved"></i> Akses berbasis peran (Admin &amp; User)</li>
+        <li><i class="fa-solid fa-chart-line"></i> Laporan &amp; statistik real-time</li>
+        <li><i class="fa-solid fa-clock-rotate-left"></i> Riwayat absensi tercatat otomatis</li>
+      </ul>
+    </div>
+
+    <div class="brand-bottom">© 2026 PT Cakrawala Global Yaksa. Seluruh hak cipta dilindungi.</div>
+  </div>
+
+  <!-- ============ RIGHT FORM PANEL ============ -->
+  <div class="form-panel">
+    <div class="login-card">
+
+      <div class="lc-head">
+        <h3>Masuk ke Akun Anda</h3>
+        <p>Pilih peran Anda lalu masukkan kredensial untuk melanjutkan.</p>
+      </div>
+
+      <!-- Role Switch -->
+      <div class="role-switch">
+        <input type="radio" name="role" id="roleAdmin" checked>
+        <label for="roleAdmin"><i class="fa-solid fa-user-shield"></i> Admin</label>
+
+        <input type="radio" name="role" id="roleUser">
+        <label for="roleUser"><i class="fa-solid fa-user"></i> User / Siswa</label>
+      </div>
+
+      <div class="alert-role" id="roleAlert">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="roleAlertText">Masuk sebagai <b>Admin</b> untuk mengelola seluruh data siswa, jurusan, kelas, dan laporan sistem.</span>
+      </div>
+
+      <form id="loginForm">
+        <label class="form-label-cgy" id="idLabel">ID Admin / Email</label>
+        <div class="input-wrap">
+          <i class="icon-left fa-regular fa-user"></i>
+          <input type="text" id="idInput" placeholder="Masukkan ID Admin atau email">
+        </div>
+
+        <label class="form-label-cgy" id="passLabel">Kata Sandi</label>
+        <div class="input-wrap">
+          <i class="icon-left fa-solid fa-lock" id="passIcon"></i>
+          <input type="password" id="passInput" placeholder="Masukkan kata sandi">
+          <button type="button" class="toggle-pass" id="togglePass"><i class="fa-regular fa-eye"></i></button>
+        </div>
+
+        <div class="row-between">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="rememberMe">
+            <label class="form-check-label" for="rememberMe" style="color:var(--cgy-gray-600);">Ingat saya</label>
+          </div>
+          <a href="#" class="link-forgot" id="linkLupaSandi">Lupa kata sandi?</a>
+        </div>
+
+        <button type="submit" class="btn-login" id="btnSubmitLogin">
+          <i class="fa-solid fa-right-to-bracket"></i> <span id="btnLoginText">Masuk sebagai Admin</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= MODAL LUPA KATA SANDI (HANYA TAMPILAN EMAIL & NOMOR HP) ================= -->
+<div class="modal fade" id="modalLupaSandi" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa-solid fa-circle-question me-2 text-primary"></i>Lupa Kata Sandi</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px;color:var(--cgy-gray-600);margin-bottom:16px;">
+          Untuk bantuan reset kata sandi atau akun Anda, silakan hubungi kontak berikut:
+        </p>
+
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--cgy-gray-200);border-radius:12px;margin-bottom:12px;background:var(--cgy-gray-50);">
+          <div style="width:42px;height:42px;border-radius:10px;background:var(--cgy-blue-100);display:flex;align-items:center;justify-content:center;color:var(--cgy-blue-600);font-size:18px;">
+            <i class="fa-solid fa-envelope"></i>
+          </div>
+          <div>
+            <div style="font-size:11.5px;color:var(--cgy-gray-400);text-transform:uppercase;font-weight:600;">Email Admin / Bantuan</div>
+            <div style="font-size:14px;font-weight:600;color:var(--cgy-gray-900);">Cakrawala@gmail.com</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--cgy-gray-200);border-radius:12px;background:var(--cgy-gray-50);">
+          <div style="width:42px;height:42px;border-radius:10px;background:#E7F8EE;display:flex;align-items:center;justify-content:center;color:#16A34A;font-size:18px;">
+            <i class="fa-solid fa-phone"></i>
+          </div>
+          <div>
+            <div style="font-size:11.5px;color:var(--cgy-gray-400);text-transform:uppercase;font-weight:600;">Nomor HP / WhatsApp</div>
+            <div style="font-size:14px;font-weight:600;color:var(--cgy-gray-900);">+62 812-2353-2380</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cgy btn-cgy-primary" data-bs-dismiss="modal">
+          <i class="fa-solid fa-check"></i> Mengerti
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+const roleAdmin = document.getElementById('roleAdmin');
+const roleUser = document.getElementById('roleUser');
+const roleAlert = document.getElementById('roleAlert');
+const roleAlertText = document.getElementById('roleAlertText');
+const idLabel = document.getElementById('idLabel');
+const idInput = document.getElementById('idInput');
+const passLabel = document.getElementById('passLabel');
+const passInput = document.getElementById('passInput');
+const passIcon = document.getElementById('passIcon');
+const btnLoginText = document.getElementById('btnLoginText');
+
+function updateRoleUI(){
+  roleAlert.style.background = '';
+  roleAlert.style.color = '';
+  document.querySelector('.alert-role i').style.color = '';
+  if(roleAdmin.checked){
+    roleAlertText.innerHTML = 'Masuk sebagai <b>Admin</b> untuk mengelola seluruh data siswa, jurusan, kelas, dan laporan sistem.';
+    idLabel.textContent = 'ID Admin';
+    idInput.placeholder = 'Masukkan ID Admin';
+    passLabel.textContent = 'Kata Sandi';
+    passInput.placeholder = 'Masukkan kata sandi';
+    passIcon.className = 'icon-left fa-solid fa-lock';
+    btnLoginText.textContent = 'Masuk sebagai Admin';
+  } else {
+    roleAlertText.innerHTML = 'Masuk sebagai <b>Siswa</b> menggunakan <b>Nama</b> dan <b>NIS</b> Anda (nama sesuai data siswa; kata sandi awal berupa NIS, bisa diganti di menu Profil).';
+    idLabel.textContent = 'Nama Siswa';
+    idInput.placeholder = 'Masukkan nama lengkap siswa';
+    passLabel.textContent = 'NIS (Nomor Induk Siswa)';
+    passInput.placeholder = 'Masukkan NIS sebagai kata sandi';
+    passIcon.className = 'icon-left fa-solid fa-id-card';
+    btnLoginText.textContent = 'Masuk sebagai Siswa';
+  }
+}
+roleAdmin.addEventListener('change', updateRoleUI);
+roleUser.addEventListener('change', updateRoleUI);
+
+// Toggle password visibility
+const togglePass = document.getElementById('togglePass');
+togglePass.addEventListener('click', () => {
+  const isPassword = passInput.type === 'password';
+  passInput.type = isPassword ? 'text' : 'password';
+  togglePass.innerHTML = isPassword ? '<i class="fa-regular fa-eye-slash"></i>' : '<i class="fa-regular fa-eye"></i>';
+});
+
+/* ============================================================
+   LOGIN — langsung tanpa popup konfirmasi
+   ============================================================ */
+const API_BASE_URL = ''; // kosongkan jika frontend disajikan oleh server yang sama
+const loginForm = document.getElementById('loginForm');
+const btnSubmitLogin = document.getElementById('btnSubmitLogin');
+
+loginForm.addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const role = roleAdmin.checked ? 'admin' : 'user';
+
+  if (!idInput.value.trim() || !passInput.value.trim()) {
+    showLoginError(role === 'admin' ? 'Mohon lengkapi ID/email dan kata sandi.' : 'Mohon lengkapi Nama Siswa dan NIS.');
+    return;
+  }
+
+  // Langsung proses login tanpa popup konfirmasi
+  doLogin(role);
+});
+
+// Proses login
+async function doLogin(role) {
+  const payload = {
+    role: role,
+    identifier: idInput.value.trim(),
+    password: passInput.value.trim()
+  };
+
+  btnSubmitLogin.disabled = true;
+  btnLoginText.textContent = 'Memproses...';
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+
+    if (res.ok && data.success) {
+      // Simpan token & data user di browser
+      localStorage.setItem('cgy_token', data.token);
+      localStorage.setItem('cgy_user', JSON.stringify(data.user));
+
+      // Redirect sesuai role
+      if (data.user.role === 'admin') {
+        window.location.href = 'dashboard.html';
+      } else {
+        window.location.href = 'user-dashboard.html';
+      }
+      return;
+    }
+    showLoginError(data.message || 'Login gagal. Periksa kembali kredensial Anda.');
+  } catch (err) {
+    console.warn('Backend API tidak terjangkau, memeriksa kredensial lokal/demo...', err);
+    showLoginError('Tidak dapat terhubung ke server. Pastikan backend sedang berjalan, atau periksa kembali kredensial Anda.');
+  } finally {
+    btnSubmitLogin.disabled = false;
+    updateRoleUI();
+  }
+}
+
+function showLoginError(message) {
+  roleAlertText.innerHTML = '<b>Gagal masuk:</b> ' + message;
+  roleAlert.style.background = '#FDEDED';
+  roleAlert.style.color = '#B91C1C';
+  document.querySelector('.alert-role i').style.color = '#EF4444';
+}
+
+// ============ MODAL LUPA KATA SANDI (VIEW-ONLY) ============
+const modalLupaSandi = new bootstrap.Modal(document.getElementById('modalLupaSandi'));
+
+document.getElementById('linkLupaSandi').addEventListener('click', (e) => {
+  e.preventDefault();
+  modalLupaSandi.show();
+});
+</script>
+
+</body>
+</html>

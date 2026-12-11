@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dokumentasi Teknis & Mockup: CDM, PDM, EDM, dan UI</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-navy: #0B1E3D;
+  --secondary-navy: #0F2A54;
+  --accent-blue: #2563EB;
+  --accent-green: #059669;
+  --accent-purple: #7C3AED;
+  --accent-amber: #D97706;
+  --accent-rose: #DB2777;
+  --bg-slate: #F8FAFC;
+  --border-color: #E2E8F0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-slate);
+  color: #1E293B;
+  margin: 0;
+  padding: 0;
+}
+
+.doc-header {
+  background: linear-gradient(135deg, var(--primary-navy) 0%, var(--secondary-navy) 50%, #1E3A8A 100%);
+  color: white;
+  padding: 40px 20px;
+  box-shadow: 0 4px 20px rgba(11,30,61,0.15);
+}
+
+.doc-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+}
+
+.nav-tabs-custom {
+  border-bottom: 2px solid var(--border-color);
+  background: #fff;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.nav-tabs-custom .nav-link {
+  color: #64748B;
+  font-weight: 600;
+  padding: 16px 24px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.nav-tabs-custom .nav-link:hover {
+  color: var(--accent-blue);
+}
+
+.nav-tabs-custom .nav-link.active {
+  color: var(--accent-blue);
+  border-bottom-color: var(--accent-blue);
+  background: transparent;
+}
+
+.diagram-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.diagram-viewer {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.diagram-viewer svg {
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+  background: #fff;
+  border-radius: 8px;
+}
+
+.badge-pk { background: #DC2626; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.badge-fk { background: #2563EB; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+.badge-uq { background: #D97706; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; }
+
+.table-schema th {
+  background: #F1F5F9;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.table-schema td {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+}
+
+/* Mockup Frames */
+.mockup-window {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+  background: white;
+  margin-bottom: 35px;
+}
+
+.mockup-topbar {
+  background: #E2E8F0;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #CBD5E1;
+}
+
+.mockup-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dot-red { background: #EF4444; }
+.dot-yellow { background: #F59E0B; }
+.dot-green { background: #10B981; }
+
+.mockup-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+  margin-left: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="doc-header">
+  <div class="container-fluid max-w-7xl px-4">
+    <span class="doc-badge"><i class="fa-solid fa-graduation-cap me-1"></i> SMKN 1 Cisarua / CGY Project</span>
+    <h2 class="fw-bold mb-2">Dokumentasi Teknis: CDM, PDM, EDM &amp; Mockup Sistem</h2>
+    <p class="mb-0 text-white-50" style="font-size:14.5px;">Sistem Informasi Data Siswa &amp; Presensi Kehadiran — Pembaruan Modul Login, Hak Akses Admin Absensi, dan Presensi Mandiri Siswa.</p>
+  </div>
+</div>
+
+<!-- Nav Tabs -->
+<ul class="nav nav-tabs nav-tabs-custom" id="docTabs" role="tablist">
+  <li class="nav-item">
+    <button class="nav-link active" id="tab-cdm-btn" data-bs-toggle="tab" data-bs-target="#tab-cdm"><i class="fa-solid fa-diagram-project me-2"></i>1. CDM (Conceptual)</button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="tab-pdm-btn" data-bs-toggle="tab" data-bs-target="#tab-pdm"><i class="fa-solid fa-database me-2"></i>2. PDM (Physical)</button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="tab-edm-btn" data-bs-toggle="tab" data-bs-target="#tab-edm"><i class="fa-solid fa-network-wired me-2"></i>3. EDM / ERD</button>
+  </li>
+  <li class="nav-item">
+    <button class="nav-link" id="tab-mockup-btn" data-bs-toggle="tab" data-bs-target="#tab-mockup"><i class="fa-solid fa-layer-group me-2"></i>4. Mockup UI Sistem</button>
+  </li>
+</ul>
+
+<div class="tab-content container-fluid px-4 py-4" id="docTabContent">
+
+  <!-- ================= TAB 1: CDM ================= -->
+  <div class="tab-pane fade show active" id="tab-cdm" role="tabpanel">
+    <div class="diagram-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fa-solid fa-circle-nodes text-primary me-2"></i>CDM (Conceptual Data Model)</h4>
+          <p class="text-muted mb-0">Model data konseptual mendefinisikan entitas utama, hubungan logika bisnis, dan derajat kardinalitas tanpa detail teknis penyimpanan.</p>
+        </div>
+        <span class="badge bg-primary px-3 py-2">Versi Siswa (Update dari Karyawan)</span>
+      </div>
+
+      <div class="diagram-viewer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 680" width="1000" height="620">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+            </marker>
+          </defs>
+          <rect width="1100" height="680" fill="#F8FAFC" rx="12" />
+
+          <!-- Title -->
+          <text x="550" y="42" font-size="22" font-weight="700" fill="#0B1E3D" text-anchor="middle" font-family="Poppins">CDM (Conceptual Data Model)</text>
+          <text x="550" y="66" font-size="13" fill="#64748B" text-anchor="middle" font-family="Poppins">Sistem Informasi Data Siswa - SMKN 1 Cisarua / CGY</text>
+
+          <!-- Connector Lines -->
+          <!-- Jurusan -> Kelas -->
+          <line x1="190" y1="210" x2="190" y2="400" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="202" y="310" font-size="12" fill="#334155" font-weight="600" font-family="Poppins">mencakup</text>
+          <text x="168" y="235" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+          <text x="168" y="390" font-size="12" fill="#64748B" font-weight="600">(N)</text>
+
+          <!-- Kelas -> Siswa -->
+          <line x1="280" y1="430" x2="430" y2="350" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="315" y="380" font-size="12" fill="#334155" font-weight="600" font-family="Poppins">diduduki oleh</text>
+          <text x="290" y="450" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+          <text x="410" y="375" font-size="12" fill="#64748B" font-weight="600">(N)</text>
+
+          <!-- Jurusan -> Siswa -->
+          <line x1="280" y1="180" x2="430" y2="300" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="330" y="225" font-size="12" fill="#334155" font-weight="600" font-family="Poppins">menaungi</text>
+          <text x="295" y="170" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+          <text x="410" y="280" font-size="12" fill="#64748B" font-weight="600">(N)</text>
+
+          <!-- Siswa -> Users -->
+          <line x1="630" y1="300" x2="790" y2="185" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="675" y="230" font-size="12" fill="#334155" font-weight="600" font-family="Poppins">memiliki akun</text>
+          <text x="645" y="315" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+          <text x="770" y="205" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+
+          <!-- Siswa -> Absensi -->
+          <line x1="630" y1="345" x2="790" y2="415" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="685" y="370" font-size="12" fill="#334155" font-weight="600" font-family="Poppins">melakukan</text>
+          <text x="645" y="365" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+          <text x="770" y="410" font-size="12" fill="#64748B" font-weight="600">(N)</text>
+
+          <!-- Users -> Aktivitas_Log -->
+          <line x1="880" y1="210" x2="880" y2="520" stroke="#64748B" stroke-width="2" marker-end="url(#arrow)" />
+          <text x="892" y="370" font-size="12" fill="#334155" font-weight="600" font-family="Poppins">mencatat</text>
+          <text x="860" y="235" font-size="12" fill="#64748B" font-weight="600">(1)</text>
+          <text x="860" y="510" font-size="12" fill="#64748B" font-weight="600">(N)</text>
+
+          <!-- Entity Boxes -->
+          <!-- JURUSAN -->
+          <g transform="translate(100, 150)">
+            <rect width="180" height="60" fill="#2563EB" rx="14" />
+            <text x="90" y="36" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins">JURUSAN</text>
+          </g>
+
+          <!-- KELAS -->
+          <g transform="translate(100, 400)">
+            <rect width="180" height="60" fill="#059669" rx="14" />
+            <text x="90" y="36" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins">KELAS</text>
+          </g>
+
+          <!-- SISWA -->
+          <g transform="translate(430, 290)">
+            <rect width="200" height="70" fill="#0B1E3D" rx="16" />
+            <text x="100" y="42" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins">SISWA</text>
+          </g>
+
+          <!-- USERS -->
+          <g transform="translate(790, 150)">
+            <rect width="180" height="60" fill="#7C3AED" rx="14" />
+            <text x="90" y="36" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins">USERS</text>
+          </g>
+
+          <!-- ABSENSI -->
+          <g transform="translate(790, 390)">
+            <rect width="180" height="60" fill="#D97706" rx="14" />
+            <text x="90" y="36" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins">ABSENSI</text>
+          </g>
+
+          <!-- AKTIVITAS_LOG -->
+          <g transform="translate(790, 520)">
+            <rect width="180" height="60" fill="#DB2777" rx="14" />
+            <text x="90" y="36" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="Poppins">AKTIVITAS_LOG</text>
+          </g>
+
+          <!-- Legend -->
+          <g transform="translate(90, 520)">
+            <rect width="320" height="120" fill="#fff" stroke="#CBD5E1" rx="12" />
+            <text x="20" y="28" font-size="12" font-weight="700" fill="#0F172A" font-family="Poppins">Keterangan:</text>
+            <text x="20" y="52" font-size="11.5" fill="#475569" font-family="Poppins">(1) = satu, (N) = banyak</text>
+            <text x="20" y="74" font-size="11.5" fill="#475569" font-family="Poppins">Contoh: 1 Jurusan menaungi N Siswa &amp; Kelas</text>
+            <text x="20" y="96" font-size="11.5" fill="#475569" font-family="Poppins">1 Siswa memiliki 1 akun Users &amp; N Absensi</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 bg-light">
+            <h6 class="fw-bold"><i class="fa-solid fa-building text-primary me-2"></i>Jurusan &amp; Kelas</h6>
+            <p class="text-muted small mb-0">Jurusan menaungi program keahlian (RPL, TO, PH, MPLB). Setiap Jurusan memiliki kelas per tingkat (X, XI, XII) dengan paralel 1, 2, 3.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 bg-light">
+            <h6 class="fw-bold"><i class="fa-solid fa-user-graduate text-success me-2"></i>Siswa &amp; Presensi</h6>
+            <p class="text-muted small mb-0">Siswa memiliki nomor induk unik (NIS), terhubung ke 1 Kelas. Setiap siswa mencatat kehadiran harian (jam masuk &amp; jam keluar).</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3 border rounded-3 bg-light">
+            <h6 class="fw-bold"><i class="fa-solid fa-shield-halved text-warning me-2"></i>Autentikasi &amp; Audit</h6>
+            <p class="text-muted small mb-0">Tabel <code>users</code> memfasilitasi login Admin dan Siswa. Seluruh kejadian krusial tercatat pada <code>aktivitas_log</code>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 2: PDM ================= -->
+  <div class="tab-pane fade" id="tab-pdm" role="tabpanel">
+    <div class="diagram-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fa-solid fa-table-cells text-success me-2"></i>PDM (Physical Data Model)</h4>
+          <p class="text-muted mb-0">Struktur skema fisik database MySQL mencakup tabel, kolom, tipe data, Primary Key (PK), Foreign Key (FK), dan batasan Unique (UQ).</p>
+        </div>
+        <span class="badge bg-success px-3 py-2">Database: cgy_db</span>
+      </div>
+
+      <div class="diagram-viewer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 820" width="1100" height="780">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B" />
+            </marker>
+          </defs>
+          <rect width="1150" height="820" fill="#F8FAFC" rx="12" />
+
+          <!-- Title -->
+          <text x="575" y="38" font-size="22" font-weight="700" fill="#0B1E3D" text-anchor="middle" font-family="Poppins">PDM / ERD (Physical Data Model)</text>
+          <text x="575" y="62" font-size="13" fill="#64748B" text-anchor="middle" font-family="Poppins">Database: cgy_db — Sistem Informasi Data Siswa</text>
+
+          <!-- Connecting Lines -->
+          <!-- jurusan -> kelas -->
+          <path d="M 190 220 L 190 320" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow2)" />
+          <text x="202" y="275" font-size="11" fill="#475569" font-family="monospace">1 ↓ N</text>
+
+          <!-- kelas -> siswa -->
+          <path d="M 285 410 L 410 410" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow2)" />
+          <text x="330" y="400" font-size="11" fill="#475569" font-family="monospace">1 N →</text>
+
+          <!-- jurusan -> siswa (relasi logis) -->
+          <path d="M 285 170 Q 360 170 410 260" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow2)" />
+          <text x="340" y="200" font-size="11" fill="#475569" font-family="monospace">1 N</text>
+
+          <!-- siswa -> users -->
+          <path d="M 650 260 Q 720 200 780 170" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow2)" />
+          <text x="705" y="200" font-size="11" fill="#475569" font-family="monospace">1 1</text>
+
+          <!-- siswa -> absensi -->
+          <path d="M 650 420 L 780 420" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow2)" />
+          <text x="705" y="410" font-size="11" fill="#475569" font-family="monospace">1 N →</text>
+
+          <!-- users -> aktivitas_log -->
+          <path d="M 885 285 L 885 580" stroke="#64748B" stroke-width="1.8" fill="none" marker-end="url(#arrow2)" />
+          <text x="898" y="440" font-size="11" fill="#475569" font-family="monospace">1 ↓ N</text>
+
+          <!-- Table 1: JURUSAN -->
+          <g transform="translate(90, 100)">
+            <rect width="195" height="120" fill="#fff" stroke="#2563EB" stroke-width="2" rx="10" />
+            <rect width="195" height="32" fill="#2563EB" rx="8" />
+            <text x="97" y="22" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">jurusan</text>
+            <text x="14" y="52" font-size="11" fill="#334155" font-family="monospace">PK id INT</text>
+            <text x="14" y="70" font-size="11" fill="#334155" font-family="monospace">nama_jurusan VARCHAR(100)</text>
+            <text x="14" y="88" font-size="11" fill="#334155" font-family="monospace">keterangan VARCHAR(255)</text>
+            <text x="14" y="106" font-size="11" fill="#334155" font-family="monospace">created_at TIMESTAMP</text>
+          </g>
+
+          <!-- Table 2: KELAS -->
+          <g transform="translate(90, 320)">
+            <rect width="195" height="140" fill="#fff" stroke="#059669" stroke-width="2" rx="10" />
+            <rect width="195" height="32" fill="#059669" rx="8" />
+            <text x="97" y="22" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">kelas</text>
+            <text x="14" y="52" font-size="11" fill="#334155" font-family="monospace">PK id INT</text>
+            <text x="14" y="70" font-size="11" fill="#334155" font-family="monospace">nama_kelas VARCHAR(50)</text>
+            <text x="14" y="88" font-size="11" fill="#334155" font-family="monospace">FK jurusan_id INT</text>
+            <text x="14" y="106" font-size="11" fill="#334155" font-family="monospace">tingkat ENUM(X,XI,XII)</text>
+            <text x="14" y="124" font-size="11" fill="#334155" font-family="monospace">created_at TIMESTAMP</text>
+          </g>
+
+          <!-- Table 3: SISWA -->
+          <g transform="translate(410, 160)">
+            <rect width="240" height="300" fill="#fff" stroke="#0B1E3D" stroke-width="2" rx="12" />
+            <rect width="240" height="34" fill="#0B1E3D" rx="10" />
+            <text x="120" y="23" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">siswa</text>
+            <text x="16" y="56" font-size="11" fill="#334155" font-family="monospace">PK id INT</text>
+            <text x="16" y="76" font-size="11" fill="#334155" font-family="monospace">UQ nis VARCHAR(30)</text>
+            <text x="16" y="96" font-size="11" fill="#334155" font-family="monospace">nama VARCHAR(100)</text>
+            <text x="16" y="116" font-size="11" fill="#334155" font-family="monospace">email VARCHAR(100)</text>
+            <text x="16" y="136" font-size="11" fill="#334155" font-family="monospace">telepon VARCHAR(20)</text>
+            <text x="16" y="156" font-size="11" fill="#334155" font-family="monospace">foto VARCHAR(255)</text>
+            <text x="16" y="176" font-size="11" fill="#334155" font-family="monospace">FK kelas_id INT</text>
+            <text x="16" y="196" font-size="11" fill="#334155" font-family="monospace">status ENUM(Aktif,Lulus..)</text>
+            <text x="16" y="216" font-size="11" fill="#334155" font-family="monospace">tanggal_masuk DATE</text>
+            <text x="16" y="236" font-size="11" fill="#334155" font-family="monospace">alamat VARCHAR(255)</text>
+            <text x="16" y="256" font-size="11" fill="#334155" font-family="monospace">created_at TIMESTAMP</text>
+            <text x="16" y="276" font-size="11" fill="#334155" font-family="monospace">updated_at TIMESTAMP</text>
+          </g>
+
+          <!-- Table 4: USERS -->
+          <g transform="translate(780, 80)">
+            <rect width="210" height="205" fill="#fff" stroke="#7C3AED" stroke-width="2" rx="10" />
+            <rect width="210" height="32" fill="#7C3AED" rx="8" />
+            <text x="105" y="22" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">users</text>
+            <text x="14" y="52" font-size="11" fill="#334155" font-family="monospace">PK id INT</text>
+            <text x="14" y="70" font-size="11" fill="#334155" font-family="monospace">nama VARCHAR(100)</text>
+            <text x="14" y="88" font-size="11" fill="#334155" font-family="monospace">UQ identifier VARCHAR(100)</text>
+            <text x="14" y="106" font-size="11" fill="#334155" font-family="monospace">password VARCHAR(255)</text>
+            <text x="14" y="124" font-size="11" fill="#334155" font-family="monospace">role ENUM(admin,user)</text>
+            <text x="14" y="142" font-size="11" fill="#334155" font-family="monospace">FK siswa_id INT</text>
+            <text x="14" y="160" font-size="11" fill="#334155" font-family="monospace">foto VARCHAR(255)</text>
+            <text x="14" y="178" font-size="11" fill="#334155" font-family="monospace">created_at TIMESTAMP</text>
+            <text x="14" y="196" font-size="11" fill="#334155" font-family="monospace">updated_at TIMESTAMP</text>
+          </g>
+
+          <!-- Table 5: ABSENSI -->
+          <g transform="translate(780, 320)">
+            <rect width="210" height="205" fill="#fff" stroke="#D97706" stroke-width="2" rx="10" />
+            <rect width="210" height="32" fill="#D97706" rx="8" />
+            <text x="105" y="22" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">absensi</text>
+            <text x="14" y="52" font-size="11" fill="#334155" font-family="monospace">PK id INT</text>
+            <text x="14" y="70" font-size="11" fill="#334155" font-family="monospace">FK siswa_id INT</text>
+            <text x="14" y="88" font-size="11" fill="#334155" font-family="monospace">tanggal DATE</text>
+            <text x="14" y="106" font-size="11" fill="#334155" font-family="monospace">jam_masuk TIME</text>
+            <text x="14" y="124" font-size="11" fill="#334155" font-family="monospace">jam_keluar TIME</text>
+            <text x="14" y="142" font-size="11" fill="#334155" font-family="monospace">status ENUM(Hadir,Alpha..)</text>
+            <text x="14" y="160" font-size="11" fill="#334155" font-family="monospace">keterangan VARCHAR(255)</text>
+            <text x="14" y="178" font-size="11" fill="#334155" font-family="monospace">created_at TIMESTAMP</text>
+          </g>
+
+          <!-- Table 6: AKTIVITAS_LOG -->
+          <g transform="translate(780, 580)">
+            <rect width="210" height="150" fill="#fff" stroke="#DB2777" stroke-width="2" rx="10" />
+            <rect width="210" height="32" fill="#DB2777" rx="8" />
+            <text x="105" y="22" font-size="14" font-weight="700" fill="#fff" text-anchor="middle" font-family="monospace">aktivitas_log</text>
+            <text x="14" y="52" font-size="11" fill="#334155" font-family="monospace">PK id INT</text>
+            <text x="14" y="70" font-size="11" fill="#334155" font-family="monospace">tipe VARCHAR(50)</text>
+            <text x="14" y="88" font-size="11" fill="#334155" font-family="monospace">deskripsi VARCHAR(255)</text>
+            <text x="14" y="106" font-size="11" fill="#334155" font-family="monospace">FK user_id INT</text>
+            <text x="14" y="124" font-size="11" fill="#334155" font-family="monospace">created_at TIMESTAMP</text>
+          </g>
+
+          <!-- Legend -->
+          <g transform="translate(90, 680)">
+            <rect width="320" height="90" fill="#fff" stroke="#CBD5E1" rx="10" />
+            <text x="20" y="25" font-size="12" font-weight="700" fill="#0F172A" font-family="Poppins">Keterangan PDM:</text>
+            <text x="20" y="47" font-size="11" fill="#475569" font-family="Poppins">PK = Primary Key, FK = Foreign Key, UQ = Unique</text>
+            <text x="20" y="68" font-size="11" fill="#475569" font-family="Poppins">Panah menunjukkan arah relasi fisik (1 ke N / 1 ke 1)</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 3: EDM / ERD ================= -->
+  <div class="tab-pane fade" id="tab-edm" role="tabpanel">
+    <div class="diagram-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fa-solid fa-network-wired text-purple me-2"></i>EDM / ERD (Entity Relationship Diagram)</h4>
+          <p class="text-muted mb-0">Diagram hubungan entitas mendetailkan keterhubungan (relationship) serta atribut kardinalitas antar tabel dalam basis data.</p>
+        </div>
+        <span class="badge bg-dark px-3 py-2">Relasi Relasional</span>
+      </div>
+
+      <div class="table-responsive mt-3">
+        <table class="table table-bordered table-schema">
+          <thead>
+            <tr>
+              <th>Tabel Asal</th>
+              <th>Kardinalitas</th>
+              <th>Tabel Tujuan</th>
+              <th>Foreign Key (FK)</th>
+              <th>Aturan Integritas &amp; Deskripsi Relasi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge bg-primary">jurusan</span></td>
+              <td>1 : N</td>
+              <td><span class="badge bg-success">kelas</span></td>
+              <td><code>kelas.jurusan_id</code> &rarr; <code>jurusan.id</code></td>
+              <td>ON DELETE SET NULL. Satu jurusan memiliki banyak kelas paralel (X, XI, XII).</td>
+            </tr>
+            <tr>
+              <td><span class="badge bg-success">kelas</span></td>
+              <td>1 : N</td>
+              <td><span class="badge bg-dark">siswa</span></td>
+              <td><code>siswa.kelas_id</code> &rarr; <code>kelas.id</code></td>
+              <td>ON DELETE SET NULL. Setiap kelas menampung banyak siswa aktif.</td>
+            </tr>
+            <tr>
+              <td><span class="badge bg-dark">siswa</span></td>
+              <td>1 : 0..1</td>
+              <td><span class="badge bg-secondary">users</span></td>
+              <td><code>users.siswa_id</code> &rarr; <code>siswa.id</code></td>
+              <td>Siswa yang memiliki akun login dapat mengakses portal siswa (role: user).</td>
+            </tr>
+            <tr>
+              <td><span class="badge bg-dark">siswa</span></td>
+              <td>1 : N</td>
+              <td><span class="badge bg-warning text-dark">absensi</span></td>
+              <td><code>absensi.siswa_id</code> &rarr; <code>siswa.id</code></td>
+              <td>ON DELETE CASCADE. Setiap siswa memiliki riwayat presensi harian tanggal demi tanggal.</td>
+            </tr>
+            <tr>
+              <td><span class="badge bg-secondary">users</span></td>
+              <td>1 : N</td>
+              <td><span class="badge bg-danger">aktivitas_log</span></td>
+              <td><code>aktivitas_log.user_id</code> &rarr; <code>users.id</code></td>
+              <td>ON DELETE SET NULL. Setiap aksi (login, absen, update) dicatat oleh user terkait.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 4: MOCKUP UI ================= -->
+  <div class="tab-pane fade" id="tab-mockup" role="tabpanel">
+
+    <!-- Mockup 1: Login Page (Admin vs Siswa) -->
+    <div class="diagram-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fa-solid fa-right-to-bracket text-primary me-2"></i>Mockup 1: Halaman Login Diperbarui</h4>
+          <p class="text-muted mb-0">Halaman login tanpa tombol/link "Hubungi Tim IT", langsung submit tanpa popup konfirmasi. Siswa login dengan <b>Nama Siswa</b> dan <b>NIS</b>.</p>
+        </div>
+        <span class="badge bg-primary px-3 py-2">login.html</span>
+      </div>
+
+      <div class="row g-4">
+        <!-- Login Siswa Preview -->
+        <div class="col-lg-6">
+          <div class="mockup-window">
+            <div class="mockup-topbar">
+              <span class="mockup-dot dot-red"></span>
+              <span class="mockup-dot dot-yellow"></span>
+              <span class="mockup-dot dot-green"></span>
+              <span class="mockup-title">Halaman Login - Mode Siswa (Nama &amp; NIS)</span>
+            </div>
+            <div class="p-4 bg-white">
+              <div class="text-center mb-3">
+                <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#2563EB,#1D4ED8);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;">CGY</div>
+                <h5 class="fw-bold mt-2 mb-1">Masuk ke Akun Anda</h5>
+                <p class="text-muted small">Pilih peran Siswa lalu masukkan Nama &amp; NIS Anda.</p>
+              </div>
+
+              <!-- Role Switch Preview -->
+              <div class="d-flex bg-light p-1 rounded-3 mb-3 border">
+                <div class="flex-fill text-center py-2 text-muted fw-semibold small">Admin</div>
+                <div class="flex-fill text-center py-2 bg-white text-primary rounded-2 fw-bold shadow-sm small"><i class="fa-solid fa-user me-1"></i> User / Siswa</div>
+              </div>
+
+              <div class="alert alert-info py-2 px-3 mb-3" style="font-size:12px;">
+                <i class="fa-solid fa-circle-info me-1"></i> Masuk sebagai <b>Siswa</b> menggunakan <b>Nama</b> dan <b>NIS</b> (contoh: NAMA: <b>hasan777</b>, NIS: <b>208136862</b>).
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold mb-1">Nama Siswa</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-regular fa-user text-muted"></i></span>
+                  <input type="text" class="form-control" value="hasan777" readonly style="background:#F8FAFC;">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label small fw-bold mb-1">NIS (Nomor Induk Siswa)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="fa-solid fa-id-card text-muted"></i></span>
+                  <input type="password" class="form-control" value="208136862" readonly style="background:#F8FAFC;">
+                  <span class="input-group-text bg-light"><i class="fa-regular fa-eye text-muted"></i></span>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-3 small">
+                <div class="form-check"><input type="checkbox" class="form-check-input" checked disabled><label class="form-check-label text-muted">Ingat saya</label></div>
+                <a href="#" class="text-primary fw-semibold text-decoration-none">Lupa kata sandi?</a>
+              </div>
+
+              <button class="btn btn-primary w-100 fw-bold py-2 shadow-sm" style="background:linear-gradient(135deg,#2563EB,#1D4ED8);">
+                <i class="fa-solid fa-right-to-bracket me-1"></i> Masuk sebagai Siswa (Langsung Masuk)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Lupa Kata Sandi Preview -->
+        <div class="col-lg-6">
+          <div class="mockup-window">
+            <div class="mockup-topbar">
+              <span class="mockup-dot dot-red"></span>
+              <span class="mockup-dot dot-yellow"></span>
+              <span class="mockup-dot dot-green"></span>
+              <span class="mockup-title">Modal Lupa Kata Sandi (Hanya Tampilan Info Kontak)</span>
+            </div>
+            <div class="p-4 bg-white">
+              <div class="border rounded-4 p-4 shadow-sm" style="background:#fff;max-width:440px;margin:0 auto;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <h6 class="fw-bold mb-0 text-dark"><i class="fa-solid fa-circle-question text-primary me-2"></i>Lupa Kata Sandi</h6>
+                  <span class="text-muted small">&times;</span>
+                </div>
+                <p class="text-muted small mb-3">Untuk bantuan reset kata sandi atau kendala akun Anda, silakan hubungi kontak berikut:</p>
+
+                <div class="d-flex align-items-center gap-3 p-3 border rounded-3 mb-2 bg-light">
+                  <div style="width:40px;height:40px;border-radius:10px;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-size:18px;">
+                    <i class="fa-solid fa-envelope"></i>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;">Email Admin / Bantuan</div>
+                    <div class="fw-bold text-dark" style="font-size:13.5px;">admin@sekolah.sch.id</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 p-3 border rounded-3 mb-3 bg-light">
+                  <div style="width:40px;height:40px;border-radius:10px;background:#DCFCE7;color:#166534;display:flex;align-items:center;justify-content:center;font-size:18px;">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div>
+                    <div style="font-size:11px;color:#64748B;font-weight:600;text-transform:uppercase;">Nomor HP / WhatsApp</div>
+                    <div class="fw-bold text-dark" style="font-size:13.5px;">+62 812-2353-2380</div>
+                  </div>
+                </div>
+
+                <div class="text-end">
+                  <button class="btn btn-primary btn-sm px-4 fw-bold rounded-3">
+                    <i class="fa-solid fa-check me-1"></i> Mengerti
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup 2: Admin Absensi Edit Modal -->
+    <div class="diagram-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fa-solid fa-user-shield text-warning me-2"></i>Mockup 2: Tampilan Admin Absensi (Edit Terkunci &amp; Opsi Dibatasi)</h4>
+          <p class="text-muted mb-0">Jam masuk &amp; jam keluar terkunci (read-only), pilihan status dropdown <b>hanya Alpha, Izin, dan Sakit</b>.</p>
+        </div>
+        <span class="badge bg-warning text-dark px-3 py-2">absensi.html</span>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <div class="mockup-window">
+            <div class="mockup-topbar">
+              <span class="mockup-dot dot-red"></span>
+              <span class="mockup-dot dot-yellow"></span>
+              <span class="mockup-dot dot-green"></span>
+              <span class="mockup-title">Modal Edit Absensi Admin</span>
+            </div>
+            <div class="p-4 bg-white">
+              <div class="border rounded-4 p-4 shadow-sm" style="max-width:500px;margin:0 auto;">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <h6 class="fw-bold mb-0"><i class="fa-solid fa-pen-to-square text-primary me-2"></i>Edit Data Presensi Siswa</h6>
+                  <span class="badge bg-secondary-subtle text-secondary">ID: #102</span>
+                </div>
+
+                <div class="p-2 px-3 bg-light rounded-3 mb-3">
+                  <div class="fw-bold text-dark" style="font-size:13px;">Andi Saputra (NIS: 2324001)</div>
+                  <div class="text-muted small">Rabu, 20 September 2026</div>
+                </div>
+
+                <div class="row g-2 mb-2">
+                  <div class="col-6">
+                    <label class="form-label small text-muted fw-semibold mb-1">
+                      <i class="fa-regular fa-clock me-1"></i> Jam Masuk <span class="badge bg-light text-secondary border">Terkunci</span>
+                    </label>
+                    <input type="text" class="form-control form-control-sm bg-light text-muted" value="08:02:00" disabled style="cursor:not-allowed;">
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label small text-muted fw-semibold mb-1">
+                      <i class="fa-regular fa-clock me-1"></i> Jam Keluar <span class="badge bg-light text-secondary border">Terkunci</span>
+                    </label>
+                    <input type="text" class="form-control form-control-sm bg-light text-muted" value="17:05:00" disabled style="cursor:not-allowed;">
+                  </div>
+                </div>
+
+                <div class="alert alert-light border py-2 px-3 mb-3 small" style="font-size:11px;color:#64748B;">
+                  <i class="fa-solid fa-lock text-secondary me-1"></i> Jam masuk &amp; keluar tercatat otomatis dari presensi siswa dan tidak dapat diedit manual.
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label small fw-bold mb-1">Status Kehadiran <span class="text-danger">*</span></label>
+                  <select class="form-select form-select-sm border-primary">
+                    <option value="Alpha" selected>Alpha (Alpa)</option>
+                    <option value="Izin">Izin</option>
+                    <option value="Sakit">Sakit</option>
+                  </select>
+                  <div class="form-text text-muted" style="font-size:11px;">Hanya status ketidakhadiran (Alpa, Izin, Sakit) yang dapat ditetapkan secara manual.</div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label small fw-bold mb-1">Keterangan</label>
+                  <input type="text" class="form-control form-control-sm" value="Surat dokter terlampir" placeholder="Catatan alasan">
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                  <button class="btn btn-outline-secondary btn-sm px-3">Batal</button>
+                  <button class="btn btn-primary btn-sm px-4 fw-bold"><i class="fa-solid fa-floppy-disk me-1"></i> Simpan Perubahan</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mockup 3: Portal Siswa (Absen Keluar) -->
+    <div class="diagram-card">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+          <h4 class="fw-bold mb-1"><i class="fa-solid fa-user-check text-success me-2"></i>Mockup 3: Tampilan Portal Siswa (Penambahan Jam Keluar &amp; Tombol Absen Keluar)</h4>
+          <p class="text-muted mb-0">Portal siswa dilengkapi tombol <b>Absen Masuk</b> dan <b>Absen Keluar</b> serta indikator jam masuk &amp; keluar hari ini.</p>
+        </div>
+        <span class="badge bg-success px-3 py-2">user-dashboard.html</span>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-9">
+          <div class="mockup-window">
+            <div class="mockup-topbar">
+              <span class="mockup-dot dot-red"></span>
+              <span class="mockup-dot dot-yellow"></span>
+              <span class="mockup-dot dot-green"></span>
+              <span class="mockup-title">Portal Siswa - Presensi Harian (Absen Masuk &amp; Jam Keluar)</span>
+            </div>
+            <div class="p-4 bg-light">
+
+              <!-- Welcome Card with In & Out buttons -->
+              <div class="p-4 rounded-4 text-white mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3 shadow-sm" style="background:linear-gradient(125deg, #2563EB 0%, #1D4ED8 100%);">
+                <div>
+                  <h4 class="fw-bold mb-1">Halo, hasan777! 👋</h4>
+                  <p class="text-white-50 small mb-2">Minggu, 20 September 2026</p>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="badge bg-white text-dark px-3 py-2 fw-semibold shadow-sm">
+                      <i class="fa-solid fa-circle-check text-success me-1"></i> Jam Masuk: <b>07:15</b>
+                    </span>
+                    <span class="badge bg-white text-dark px-3 py-2 fw-semibold shadow-sm">
+                      <i class="fa-solid fa-circle-check text-success me-1"></i> Jam Keluar: <b>15:45</b>
+                    </span>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                  <button class="btn btn-light text-primary fw-bold px-3 py-2 rounded-3 shadow-sm" disabled style="opacity:0.75;">
+                    <i class="fa-solid fa-check me-1"></i> Sudah Masuk
+                  </button>
+                  <button class="btn fw-bold px-3 py-2 rounded-3 shadow-sm" style="background:#FEE2E2;color:#DC2626;" disabled style="opacity:0.75;">
+                    <i class="fa-solid fa-check me-1"></i> Sudah Keluar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Riwayat Tabel -->
+              <div class="bg-white p-3 rounded-3 border shadow-sm">
+                <h6 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Riwayat Absensi Saya</h6>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle small mb-0">
+                    <thead class="table-light">
+                      <tr>
+                        <th>Tanggal</th>
+                        <th>Jam Masuk</th>
+                        <th>Jam Keluar</th>
+                        <th>Status</th>
+                        <th>Keterangan</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>20 Sep 2026</td>
+                        <td><span class="badge bg-primary-subtle text-primary">07:15:00</span></td>
+                        <td><span class="badge bg-danger-subtle text-danger">15:45:00</span></td>
+                        <td><span class="badge bg-success">Hadir</span></td>
+                        <td>Tepat waktu</td>
+                      </tr>
+                      <tr>
+                        <td>19 Sep 2026</td>
+                        <td><span class="badge bg-primary-subtle text-primary">07:20:00</span></td>
+                        <td><span class="badge bg-danger-subtle text-danger">15:30:00</span></td>
+                        <td><span class="badge bg-success">Hadir</span></td>
+                        <td>-</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

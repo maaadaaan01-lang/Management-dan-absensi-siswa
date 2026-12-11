@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGY | Data Siswa</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<!-- Google Fonts - Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Chart.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+
+<style>
+:root{
+  --cgy-navy-900:#0B1E3D;
+  --cgy-navy-800:#0F2A54;
+  --cgy-blue-700:#1D4ED8;
+  --cgy-blue-600:#2563EB;
+  --cgy-blue-500:#3B82F6;
+  --cgy-blue-100:#E8F0FE;
+  --cgy-gray-50:#F4F6FA;
+  --cgy-gray-100:#EDF0F5;
+  --cgy-gray-200:#E3E8F0;
+  --cgy-gray-400:#9AA5B5;
+  --cgy-gray-600:#5B6B82;
+  --cgy-gray-900:#1C2536;
+  --white:#FFFFFF;
+  --radius-lg:16px;
+  --radius-md:12px;
+  --shadow-soft:0 4px 18px rgba(15,42,84,0.06);
+  --shadow-softer:0 2px 10px rgba(15,42,84,0.05);
+  --sidebar-w:264px;
+}
+
+*{box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  background:var(--cgy-gray-50);
+  color:var(--cgy-gray-900);
+  font-size:14.5px;
+  overflow-x:hidden;
+}
+a{text-decoration:none;}
+::-webkit-scrollbar{width:6px;height:6px;}
+::-webkit-scrollbar-thumb{background:var(--cgy-gray-400);border-radius:10px;}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:var(--sidebar-w);
+  background:linear-gradient(195deg,var(--cgy-navy-900) 0%, var(--cgy-navy-800) 100%);
+  color:#DCE6F7;
+  z-index:1040;
+  display:flex;
+  flex-direction:column;
+  transition:transform .3s ease;
+}
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:22px 22px 20px 22px;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-brand .brand-badge{
+  width:42px;height:42px;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--cgy-blue-500),var(--cgy-blue-700));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;color:#fff;
+  box-shadow:0 4px 14px rgba(37,99,235,0.5);
+  flex-shrink:0;
+}
+.sidebar-brand .brand-text{line-height:1.15;}
+.sidebar-brand .brand-text .b1{font-weight:700;font-size:15.5px;color:#fff;letter-spacing:.3px;}
+.sidebar-brand .brand-text .b2{font-size:10.5px;color:#8DA3C7;font-weight:400;}
+
+.sidebar-nav{
+  padding:18px 14px;
+  flex:1;
+  overflow-y:auto;
+}
+.sidebar-section-label{
+  font-size:10.5px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:#5E799F;
+  padding:10px 12px 6px;
+  font-weight:600;
+}
+.sidebar-nav .nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#B7C6E0;
+  padding:11px 14px;
+  border-radius:10px;
+  font-size:13.8px;
+  font-weight:500;
+  margin-bottom:3px;
+  transition:all .18s ease;
+  position:relative;
+}
+.sidebar-nav .nav-link i{
+  width:18px;text-align:center;font-size:15px;
+  color:#7C93BC;
+  transition:color .18s ease;
+}
+.sidebar-nav .nav-link:hover{
+  background:rgba(255,255,255,0.06);
+  color:#fff;
+}
+.sidebar-nav .nav-link:hover i{color:#fff;}
+.sidebar-nav .nav-link.active{
+  background:linear-gradient(90deg, rgba(37,99,235,0.95), rgba(59,130,246,0.75));
+  color:#fff;
+  box-shadow:0 6px 16px rgba(29,78,216,0.35);
+}
+.sidebar-nav .nav-link.active i{color:#fff;}
+.sidebar-nav .nav-link .badge-count{
+  margin-left:auto;
+  background:rgba(255,255,255,0.15);
+  color:#fff;
+  font-size:10.5px;
+  padding:2px 7px;
+  border-radius:20px;
+  font-weight:600;
+}
+
+.sidebar-footer{
+  padding:16px 14px 20px;
+  border-top:1px solid rgba(255,255,255,0.08);
+}
+.sidebar-footer .nav-link{color:#F3B8B8;}
+.sidebar-footer .nav-link i{color:#F3B8B8;}
+.sidebar-footer .nav-link:hover{background:rgba(239,68,68,0.12);color:#fff;}
+.sidebar-footer .nav-link:hover i{color:#fff;}
+
+/* ================= MAIN WRAPPER ================= */
+.main-wrapper{
+  margin-left:var(--sidebar-w);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  transition:margin .3s ease;
+}
+
+/* ================= NAVBAR ================= */
+.topnavbar{
+  position:sticky;top:0;z-index:1030;
+  background:var(--white);
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 26px;
+  box-shadow:var(--shadow-softer);
+}
+.navbar-left{display:flex;align-items:center;gap:16px;}
+.btn-burger{
+  display:none;
+  background:var(--cgy-gray-100);
+  border:none;width:38px;height:38px;border-radius:10px;
+  align-items:center;justify-content:center;color:var(--cgy-gray-900);
+}
+.search-box{
+  position:relative;
+  width:340px;
+}
+.search-box input{
+  width:100%;
+  padding:9px 14px 9px 38px;
+  border-radius:10px;
+  border:1px solid var(--cgy-gray-200);
+  background:var(--cgy-gray-50);
+  font-size:13.3px;
+  font-family:'Poppins',sans-serif;
+  outline:none;
+  transition:border .15s ease, box-shadow .15s ease;
+}
+.search-box input:focus{
+  border-color:var(--cgy-blue-500);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+  background:var(--white);
+}
+.search-box i{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  color:var(--cgy-gray-400);font-size:13px;
+}
+
+.navbar-right{display:flex;align-items:center;gap:20px;}
+.icon-btn{
+  position:relative;
+  width:40px;height:40px;
+  border-radius:10px;
+  background:var(--cgy-gray-100);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--cgy-gray-600);
+  font-size:15px;
+  transition:background .15s ease;
+}
+.icon-btn:hover{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.icon-btn .dot{
+  position:absolute;top:7px;right:8px;
+  width:8px;height:8px;border-radius:50%;
+  background:#EF4444;border:2px solid var(--white);
+}
+.profile-chip{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 12px 6px 6px;
+  border-radius:12px;
+  background:var(--cgy-gray-100);
+  cursor:pointer;
+}
+.profile-chip img{
+  width:34px;height:34px;border-radius:9px;object-fit:cover;
+}
+.profile-chip .p-name{font-size:12.8px;font-weight:600;color:var(--cgy-gray-900);line-height:1.1;}
+.profile-chip .p-role{font-size:10.6px;color:var(--cgy-gray-400);}
+
+/* ================= CONTENT ================= */
+.content{
+  padding:26px 28px 40px;
+  flex:1;
+}
+.page-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:22px;
+}
+.page-header h4{font-weight:700;margin:0 0 4px;color:var(--cgy-gray-900);}
+.page-header p{margin:0;color:var(--cgy-gray-600);font-size:13px;}
+
+.action-buttons{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-cgy{
+  border:none;border-radius:10px;
+  padding:9px 16px;
+  font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:8px;
+  transition:all .18s ease;
+}
+.btn-cgy-primary{background:var(--cgy-blue-600);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,0.3);}
+.btn-cgy-primary:hover{background:var(--cgy-blue-700);color:#fff;}
+.btn-cgy-outline{background:var(--white);color:var(--cgy-gray-900);border:1px solid var(--cgy-gray-200);}
+.btn-cgy-outline:hover{background:var(--cgy-gray-100);}
+.btn-cgy-soft{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.btn-cgy-soft:hover{background:#D9E7FE;}
+
+/* Stat cards */
+.stat-card{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  padding:20px;
+  box-shadow:var(--shadow-soft);
+  display:flex;
+  align-items:center;
+  gap:16px;
+  height:100%;
+  border:1px solid var(--cgy-gray-100);
+  position:relative;
+  overflow:hidden;
+}
+.stat-icon{
+  width:52px;height:52px;
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:#fff;
+  flex-shrink:0;
+}
+.stat-info .stat-value{font-size:24px;font-weight:700;color:var(--cgy-gray-900);line-height:1.2;}
+.stat-info .stat-label{font-size:12.5px;color:var(--cgy-gray-600);font-weight:500;}
+.stat-trend{
+  position:absolute;
+  top:16px;right:18px;
+  font-size:11px;font-weight:600;
+  padding:3px 8px;border-radius:20px;
+}
+.stat-trend.up{background:#E7F8EE;color:#16A34A;}
+.stat-trend.down{background:#FDEDED;color:#EF4444;}
+
+/* Panels */
+.panel{
+  background:var(--white);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-soft);
+  border:1px solid var(--cgy-gray-100);
+  height:100%;
+}
+.panel-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px;
+  border-bottom:1px solid var(--cgy-gray-100);
+}
+.panel-header h6{margin:0;font-weight:700;font-size:14.5px;color:var(--cgy-gray-900);}
+.panel-header .panel-sub{font-size:11.5px;color:var(--cgy-gray-400);}
+.panel-body{padding:18px 20px;}
+
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px;}
+
+/* Table */
+.table-cgy{margin:0;}
+.table-cgy thead th{
+  font-size:11.5px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--cgy-gray-400);
+  font-weight:600;
+  border-bottom:1px solid var(--cgy-gray-100);
+  padding:10px 8px;
+  white-space:nowrap;
+}
+.table-cgy tbody td{
+  padding:12px 8px;
+  vertical-align:middle;
+  border-bottom:1px solid var(--cgy-gray-50);
+  font-size:13px;
+}
+.emp-avatar{width:36px;height:36px;border-radius:10px;object-fit:cover;}
+.emp-name{font-weight:600;color:var(--cgy-gray-900);}
+.emp-sub{font-size:11px;color:var(--cgy-gray-400);}
+.badge-status{
+  padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;
+}
+.badge-status.tetap{background:#E7F8EE;color:#16A34A;}
+.badge-status.kontrak{background:#FFF6E0;color:#D97706;}
+.badge-status.magang{background:#E8F0FE;color:#2563EB;}
+
+/* Activity */
+.activity-item{
+  display:flex;gap:12px;
+  padding:13px 0;
+  border-bottom:1px solid var(--cgy-gray-50);
+}
+.activity-item:last-child{border-bottom:none;}
+.activity-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;color:#fff;flex-shrink:0;
+}
+.activity-text{font-size:12.8px;color:var(--cgy-gray-900);font-weight:500;line-height:1.4;}
+.activity-time{font-size:11px;color:var(--cgy-gray-400);}
+
+/* Responsive */
+@media (max-width:1200px){
+  .search-box{width:230px;}
+}
+@media (max-width:991.98px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.show{transform:translateX(0);box-shadow:0 0 40px rgba(0,0,0,0.25);}
+  .main-wrapper{margin-left:0;}
+  .btn-burger{display:flex;}
+  .search-box{display:none;}
+  .profile-chip .p-role,.profile-chip .p-name{display:none;}
+}
+@media (max-width:575.98px){
+  .content{padding:18px 14px 30px;}
+  .topnavbar{padding:0 14px;}
+  .page-header{align-items:flex-start;}
+  .action-buttons .btn-cgy span{display:none;}
+  .action-buttons .btn-cgy{padding:9px 12px;}
+}
+
+.overlay-backdrop{
+  display:none;
+  position:fixed;inset:0;background:rgba(11,30,61,0.4);
+  z-index:1035;
+}
+.overlay-backdrop.show{display:block;}
+
+/* Halaman Data Siswa: form & modal */
+.form-cgy-label{font-size:12.5px;font-weight:600;color:var(--cgy-gray-900);margin-bottom:6px;display:block;}
+.form-cgy-control{
+  width:100%;padding:10px 13px;border-radius:10px;
+  border:1px solid var(--cgy-gray-200);background:var(--cgy-gray-50);
+  font-size:13.3px;font-family:'Poppins',sans-serif;outline:none;
+  transition:border .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.form-cgy-control:focus{
+  border-color:var(--cgy-blue-500);
+  box-shadow:0 0 0 3px rgba(59,130,246,0.15);
+  background:var(--white);
+}
+.modal-content{border-radius:var(--radius-lg);border:none;}
+.modal-header{border-bottom:1px solid var(--cgy-gray-100);padding:18px 22px;}
+.modal-header .modal-title{font-weight:700;font-size:16px;}
+.modal-body{padding:20px 22px;}
+.modal-footer{border-top:1px solid var(--cgy-gray-100);padding:16px 22px;}
+.btn-icon-action{
+  width:32px;height:32px;border-radius:9px;border:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12.5px;margin-right:4px;transition:all .15s ease;
+}
+.btn-icon-edit{background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+.btn-icon-edit:hover{background:#D9E7FE;}
+.btn-icon-delete{background:#FDEDED;color:#EF4444;}
+.btn-icon-delete:hover{background:#FBD9D9;}
+.pagination-info{font-size:12.5px;color:var(--cgy-gray-600);}
+.empty-state{text-align:center;padding:50px 20px;color:var(--cgy-gray-400);}
+.empty-state i{font-size:40px;margin-bottom:12px;display:block;}
+.btn-logout-top{border:none;background:#FDEDED;color:#DC2626;font-weight:600;font-size:12.5px;padding:9px 14px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-family:inherit;}
+.btn-logout-top:hover{background:#DC2626;color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-badge">CGY</div>
+    <div class="brand-text">
+      <div class="b1">CGY</div>
+      <div class="b2">Cakrawala Global Yaksa</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-section-label">Menu Utama</div>
+    <a href="dashboard.html" class="nav-link"><i class="fa-solid fa-grid-2"></i> Dashboard</a>
+    <a href="siswa.html" class="nav-link active"><i class="fa-solid fa-users"></i> Data Siswa</a>
+    <a href="jurusan.html" class="nav-link"><i class="fa-solid fa-sitemap"></i> Jurusan</a>
+    <a href="kelas.html" class="nav-link"><i class="fa-solid fa-id-badge"></i> Kelas</a>
+    <a href="absensi.html" class="nav-link"><i class="fa-solid fa-calendar-check"></i> Absensi</a>
+
+    <div class="sidebar-section-label">Laporan &amp; Sistem</div>
+    <a href="laporan.html" class="nav-link"><i class="fa-solid fa-chart-simple"></i> Laporan</a>
+    <a href="pengaturan.html" class="nav-link"><i class="fa-solid fa-gear"></i> Pengaturan</a>
+  </nav>
+</aside>
+
+<div class="overlay-backdrop" id="overlayBackdrop"></div>
+
+<!-- ================= MAIN WRAPPER ================= -->
+<div class="main-wrapper">
+
+  <!-- NAVBAR -->
+  <header class="topnavbar">
+    <div class="navbar-left">
+      <button class="btn-burger" id="burgerBtn"><i class="fa-solid fa-bars"></i></button>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Cari siswa, jurusan, kelas...">
+      </div>
+    </div>
+
+    <div class="navbar-right">
+      <button class="icon-btn" id="btnNotifBell"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+      <button class="icon-btn" id="btnNotifMessage"><i class="fa-regular fa-envelope"></i></button>
+      <div class="profile-chip" id="profileChipBtn" style="cursor:pointer;">
+        <img id="profileFoto" src="https://i.pravatar.cc/80?img=12" alt="admin">
+        <div>
+          <div class="p-name" id="profileNama">Reza Pratama</div>
+          <div class="p-role">Administrator</div>
+        </div>
+        <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--cgy-gray-400);"></i>
+      </div>
+          <button type="button" class="btn-logout-top" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i> <span class="d-none d-sm-inline">Logout</span></button>
+    </div>
+  </header>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <div class="page-header">
+      <div>
+        <h4>Data Siswa</h4>
+        <p>Kelola seluruh data siswa</p>
+      </div>
+      <div class="action-buttons">
+        <button class="btn-cgy btn-cgy-outline" id="btnRefreshSiswa"><i class="fa-solid fa-arrows-rotate"></i><span>Refresh Data</span></button>
+        <button class="btn-cgy btn-cgy-soft" id="btnExportPdf"><i class="fa-solid fa-file-pdf"></i><span>Export PDF</span></button>
+        <button class="btn-cgy btn-cgy-soft" id="btnExportExcel"><i class="fa-solid fa-file-excel"></i><span>Export Excel</span></button>
+        <button class="btn-cgy btn-cgy-primary" data-bs-toggle="modal" data-bs-target="#modalSiswa" id="btnTambahSiswa">
+          <i class="fa-solid fa-plus"></i><span>Tambah Siswa</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="panel mb-3">
+      <div class="panel-header">
+        <div>
+          <h6>Filter</h6>
+          <span class="panel-sub">Saring daftar siswa berdasarkan jurusan, tingkat, dan kelas (1, 2, 3)</span>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+          <select class="form-cgy-control" id="filterJurusan" style="width:auto;">
+            <option value="">Semua Jurusan</option>
+          </select>
+          <select class="form-cgy-control" id="filterTingkat" style="width:auto;">
+            <option value="">Semua Tingkat</option>
+            <option value="X">Tingkat X</option>
+            <option value="XI">Tingkat XI</option>
+            <option value="XII">Tingkat XII</option>
+          </select>
+          <select class="form-cgy-control" id="filterKelas" style="width:auto;">
+            <option value="">Semua Kelas</option>
+            <option value="1">Kelas 1</option>
+            <option value="2">Kelas 2</option>
+            <option value="3">Kelas 3</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <div>
+          <h6>Daftar Siswa</h6>
+          <span class="panel-sub" id="panelSubInfo">Memuat data...</span>
+        </div>
+        <div class="search-box" style="width:260px;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Cari nama / NIS...">
+        </div>
+      </div>
+      <div class="panel-body p-0">
+        <div class="table-responsive">
+          <table class="table table-cgy">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>NIS</th>
+                <th>Nama</th>
+                <th>Jurusan</th>
+                <th>Kelas</th>
+                <th>Status</th>
+                <th>Tgl. Masuk</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelSiswaBody">
+              <!-- diisi dinamis lewat JavaScript -->
+            </tbody>
+          </table>
+        </div>
+        <div class="empty-state d-none" id="emptyState">
+          <i class="fa-solid fa-user-graduate"></i>
+          Belum ada data siswa. Klik "Tambah Siswa" untuk menambahkan data baru.
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ================= MODAL TAMBAH / EDIT SISWA ================= -->
+<div class="modal fade" id="modalSiswa" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <form id="formSiswa">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalSiswaTitle">Tambah Siswa</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <input type="hidden" id="siswaId">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-cgy-label">NIS <span class="text-danger">*</span></label>
+              <input type="text" class="form-cgy-control" id="inputNis" placeholder="Contoh: 2324006" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">Nama Lengkap <span class="text-danger">*</span></label>
+              <input type="text" class="form-cgy-control" id="inputNama" placeholder="Nama siswa" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">Email</label>
+              <input type="email" class="form-cgy-control" id="inputEmail" placeholder="nama@sekolah.sch.id">
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">Telepon</label>
+              <input type="text" class="form-cgy-control" id="inputTelepon" placeholder="08xxxxxxxxxx">
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">Kelas</label>
+              <select class="form-cgy-control" id="inputKelas"></select>
+              <div class="form-text" style="font-size:11px;color:var(--cgy-gray-400);">Jurusan mengikuti kelas yang dipilih</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">Status</label>
+              <select class="form-cgy-control" id="inputStatus">
+                <option value="Aktif">Aktif</option>
+                <option value="Lulus">Lulus</option>
+                <option value="Pindah">Pindah</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">Tanggal Masuk <span class="text-danger">*</span></label>
+              <input type="date" class="form-cgy-control" id="inputTanggal" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-cgy-label">URL Foto (opsional)</label>
+              <input type="text" class="form-cgy-control" id="inputFoto" placeholder="https://...">
+            </div>
+            <div class="col-12">
+              <label class="form-cgy-label">Alamat</label>
+              <input type="text" class="form-cgy-control" id="inputAlamat" placeholder="Alamat domisili">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-cgy btn-cgy-outline" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn-cgy btn-cgy-primary" id="btnSimpanSiswa">
+            <i class="fa-solid fa-floppy-disk"></i><span>Simpan Data</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MODAL KONFIRMASI HAPUS ================= -->
+<div class="modal fade" id="modalHapus" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center py-4">
+        <div style="width:56px;height:56px;border-radius:14px;background:#FDEDED;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <i class="fa-solid fa-trash" style="color:#EF4444;font-size:20px;"></i>
+        </div>
+        <h6 class="fw-bold mb-2">Hapus data siswa ini?</h6>
+        <p style="color:var(--cgy-gray-600);font-size:13px;" id="hapusSiswaNama">Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="d-flex gap-2 justify-content-center mt-3">
+          <button class="btn-cgy btn-cgy-outline" data-bs-dismiss="modal">Batal</button>
+          <button class="btn-cgy" style="background:#EF4444;color:#fff;" id="btnKonfirmasiHapus">Ya, Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="assets/api.js"></script>
+<script>
+// ============ AUTH GUARD ============
+const currentUser = CGY.requireAuth('admin');
+CGY.setupSidebar();
+
+// ============ STATE ============
+let daftarSiswa = [];
+let daftarKelas = [];
+let daftarJurusan = [];
+let filterJurusanAktif = '';
+let filterTingkatAktif = '';
+let filterKelasAktif = '';
+const statusClass = { Aktif: 'tetap', Lulus: 'kontrak', Pindah: 'magang' };
+
+const modalSiswaEl = document.getElementById('modalSiswa');
+const modalSiswa = new bootstrap.Modal(modalSiswaEl);
+const modalHapusEl = document.getElementById('modalHapus');
+const modalHapus = new bootstrap.Modal(modalHapusEl);
+let idAkanDihapus = null;
+
+// ============ LOAD DROPDOWN KELAS & JURUSAN ============
+async function loadDropdowns() {
+  const [resKelas, resJurusan] = await Promise.all([
+    CGY.get('/api/kelas'),
+    CGY.get('/api/jurusan')
+  ]);
+  if (resKelas && resKelas.success) {
+    daftarKelas = resKelas.data;
+    document.getElementById('inputKelas').innerHTML =
+      '<option value="">- Pilih Kelas -</option>' +
+      daftarKelas.map(k => `<option value="${k.id}">${k.tingkat} ${k.nama_kelas} (${k.nama_jurusan || '-'})</option>`).join('');
+  }
+  if (resJurusan && resJurusan.success) {
+    daftarJurusan = resJurusan.data;
+    document.getElementById('filterJurusan').innerHTML =
+      '<option value="">Semua Jurusan</option>' +
+      daftarJurusan.map(j => `<option value="${j.id}">${j.nama_jurusan}</option>`).join('');
+  }
+}
+
+// ============ LOAD DATA SISWA ============
+async function loadSiswa(keyword = '') {
+  const endpoint = keyword ? `/api/siswa?search=${encodeURIComponent(keyword)}` : '/api/siswa';
+  const res = await CGY.get(endpoint);
+
+  if (!res || !res.success) {
+    document.getElementById('panelSubInfo').textContent = 'Gagal memuat data dari server.';
+    return;
+  }
+
+  daftarSiswa = res.data;
+  renderTabelSiswa();
+}
+
+function renderTabelSiswa() {
+  const tbody = document.getElementById('tabelSiswaBody');
+  const emptyState = document.getElementById('emptyState');
+
+  let tampil = daftarSiswa;
+  if (filterJurusanAktif) tampil = tampil.filter(s => String(s.jurusan_id) === String(filterJurusanAktif));
+  if (filterTingkatAktif) tampil = tampil.filter(s => s.tingkat === filterTingkatAktif);
+  // Filter kelas paralel: 1, 2, atau 3 (angka di akhir nama kelas, mis. "RPL 2")
+  if (filterKelasAktif) tampil = tampil.filter(s => s.nama_kelas && s.nama_kelas.trim().split(' ').pop() === filterKelasAktif);
+
+  document.getElementById('panelSubInfo').textContent = `${tampil.length} siswa ditemukan`;
+
+  if (tampil.length === 0) {
+    tbody.innerHTML = '';
+    emptyState.classList.remove('d-none');
+    return;
+  }
+  emptyState.classList.add('d-none');
+
+  tbody.innerHTML = tampil.map(s => `
+    <tr>
+      <td><img class="emp-avatar" src="${s.foto || 'https://i.pravatar.cc/80'}"></td>
+      <td>${s.nis}</td>
+      <td><div class="emp-name">${s.nama}</div><div class="emp-sub">${s.email || '-'}</div></td>
+      <td>${s.nama_jurusan || '-'}</td>
+      <td>${s.tingkat ? s.tingkat + ' ' + s.nama_kelas : '-'}</td>
+      <td><span class="badge-status ${statusClass[s.status] || ''}">${s.status}</span></td>
+      <td>${formatTanggal(s.tanggal_masuk)}</td>
+      <td>
+        <button class="btn-icon-action btn-icon-edit" onclick="bukaEdit(${s.id})"><i class="fa-solid fa-pen"></i></button>
+        <button class="btn-icon-action btn-icon-edit" title="Reset kata sandi ke NIS" onclick="resetSandi(${s.id})"><i class="fa-solid fa-key"></i></button>
+        <button class="btn-icon-action btn-icon-delete" onclick="bukaHapus(${s.id})"><i class="fa-solid fa-trash"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function formatTanggal(dateStr) {
+  if (!dateStr) return '-';
+  const bulan = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  const d = new Date(dateStr);
+  return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+}
+
+document.getElementById('filterJurusan').addEventListener('change', (e) => {
+  filterJurusanAktif = e.target.value;
+  renderTabelSiswa();
+});
+document.getElementById('filterTingkat').addEventListener('change', (e) => {
+  filterTingkatAktif = e.target.value;
+  renderTabelSiswa();
+});
+document.getElementById('filterKelas').addEventListener('change', (e) => {
+  filterKelasAktif = e.target.value;
+  renderTabelSiswa();
+});
+
+// ============ TAMBAH ============
+document.getElementById('btnTambahSiswa').addEventListener('click', () => {
+  document.getElementById('formSiswa').reset();
+  document.getElementById('siswaId').value = '';
+  document.getElementById('modalSiswaTitle').textContent = 'Tambah Siswa';
+});
+
+// ============ EDIT ============
+function bukaEdit(id) {
+  const s = daftarSiswa.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('modalSiswaTitle').textContent = 'Edit Data Siswa';
+  document.getElementById('siswaId').value = s.id;
+  document.getElementById('inputNis').value = s.nis;
+  document.getElementById('inputNis').disabled = true; // NIS tidak diubah saat edit
+  document.getElementById('inputNama').value = s.nama;
+  document.getElementById('inputEmail').value = s.email || '';
+  document.getElementById('inputTelepon').value = s.telepon || '';
+  document.getElementById('inputKelas').value = s.kelas_id || '';
+  document.getElementById('inputStatus').value = s.status;
+  document.getElementById('inputTanggal').value = s.tanggal_masuk;
+  document.getElementById('inputAlamat').value = s.alamat || '';
+  document.getElementById('inputFoto').value = s.foto || '';
+  modalSiswa.show();
+}
+
+// ============ SUBMIT FORM (Tambah / Edit) ============
+document.getElementById('formSiswa').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('siswaId').value;
+  const payload = {
+    nis: document.getElementById('inputNis').value.trim(),
+    nama: document.getElementById('inputNama').value.trim(),
+    email: document.getElementById('inputEmail').value.trim(),
+    telepon: document.getElementById('inputTelepon').value.trim(),
+    kelas_id: document.getElementById('inputKelas').value || null,
+    status: document.getElementById('inputStatus').value,
+    tanggal_masuk: document.getElementById('inputTanggal').value,
+    alamat: document.getElementById('inputAlamat').value.trim(),
+    foto: document.getElementById('inputFoto').value.trim()
+  };
+
+  const btn = document.getElementById('btnSimpanSiswa');
+  btn.disabled = true;
+
+  const res = id
+    ? await CGY.put(`/api/siswa/${id}`, payload)
+    : await CGY.post('/api/siswa', payload);
+
+  btn.disabled = false;
+  document.getElementById('inputNis').disabled = false;
+
+  if (res && res.success) {
+    modalSiswa.hide();
+    CGY.toast(id ? 'Data siswa berhasil diperbarui.' : 'Siswa baru berhasil ditambahkan.');
+    loadSiswa();
+  } else {
+    alert(res?.message || 'Gagal menyimpan data siswa.');
+  }
+});
+
+// ============ RESET KATA SANDI ============
+function resetSandi(id) {
+  const s = daftarSiswa.find(x => x.id === id);
+  if (!s) return;
+  CGY.confirmDialog({
+    title: 'Reset Kata Sandi',
+    message: `Kata sandi ${s.nama} akan dikembalikan ke NIS (${s.nis}). Lanjutkan?`,
+    type: 'warning',
+    icon: 'fa-solid fa-key',
+    onConfirm: async () => {
+      const res = await CGY.put(`/api/siswa/${id}/reset-password`, {});
+      if (res && res.success) CGY.toast(res.message);
+      else alert(res?.message || 'Gagal mereset kata sandi.');
+    }
+  });
+}
+
+// ============ HAPUS ============
+function bukaHapus(id) {
+  const s = daftarSiswa.find(x => x.id === id);
+  if (!s) return;
+  idAkanDihapus = id;
+  document.getElementById('hapusSiswaNama').textContent = `Data "${s.nama}" (${s.nis}) akan dihapus permanen.`;
+  modalHapus.show();
+}
+
+document.getElementById('btnKonfirmasiHapus').addEventListener('click', async () => {
+  if (!idAkanDihapus) return;
+  const res = await CGY.delete(`/api/siswa/${idAkanDihapus}`);
+  modalHapus.hide();
+  if (res && res.success) {
+    CGY.toast('Data siswa berhasil dihapus.');
+    loadSiswa();
+  } else {
+    alert(res?.message || 'Gagal menghapus data siswa.');
+  }
+});
+
+// ============ SEARCH ============
+let searchTimeout;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimeout);
+  searchTimeout = setTimeout(() => loadSiswa(e.target.value.trim()), 350);
+});
+
+// ============ REFRESH / EXPORT ============
+document.getElementById('btnRefreshSiswa').addEventListener('click', () => loadSiswa());
+
+document.getElementById('btnExportExcel').addEventListener('click', () => {
+  if (daftarSiswa.length === 0) { alert('Tidak ada data untuk diekspor.'); return; }
+  const rows = daftarSiswa.map(s => ({
+    NIS: s.nis,
+    Nama: s.nama,
+    Email: s.email || '-',
+    Telepon: s.telepon || '-',
+    Jurusan: s.nama_jurusan || '-',
+    Kelas: s.tingkat ? `${s.tingkat} ${s.nama_kelas}` : '-',
+    Status: s.status,
+    'Tanggal Masuk': formatTanggal(s.tanggal_masuk),
+    Alamat: s.alamat || '-'
+  }));
+  const worksheet = XLSX.utils.json_to_sheet(rows);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, 'Data Siswa');
+  XLSX.writeFile(workbook, `Data_Siswa_${new Date().toISOString().slice(0,10)}.xlsx`);
+});
+
+document.getElementById('btnExportPdf').addEventListener('click', () => {
+  if (daftarSiswa.length === 0) { alert('Tidak ada data untuk diekspor.'); return; }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: 'landscape' });
+  doc.setFontSize(14);
+  doc.text('Data Siswa', 14, 15);
+  doc.setFontSize(9);
+  doc.text(`Dicetak pada: ${new Date().toLocaleDateString('id-ID')}`, 14, 21);
+  doc.autoTable({
+    startY: 26,
+    head: [['NIS', 'Nama', 'Jurusan', 'Kelas', 'Status', 'Tgl. Masuk']],
+    body: daftarSiswa.map(s => [s.nis, s.nama, s.nama_jurusan || '-', s.tingkat ? `${s.tingkat} ${s.nama_kelas}` : '-', s.status, formatTanggal(s.tanggal_masuk)]),
+    styles: { fontSize: 8 },
+    headStyles: { fillColor: [37, 99, 235] }
+  });
+  doc.save(`Data_Siswa_${new Date().toISOString().slice(0,10)}.pdf`);
+});
+
+// ============ INIT ============
+loadDropdowns();
+loadSiswa();
+
+// Jika diakses dari dashboard dengan ?aksi=tambah, langsung buka modal Tambah
+if (new URLSearchParams(window.location.search).get('aksi') === 'tambah') {
+  document.getElementById('btnTambahSiswa').click();
+  modalSiswa.show();
+}
+</script>
+
+</body>
+</html>

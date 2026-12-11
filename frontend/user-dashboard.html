@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CGY | Portal Siswa</title>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cgy-navy-900:#0B1E3D; --cgy-navy-800:#0F2A54;
+  --cgy-blue-700:#1D4ED8; --cgy-blue-600:#2563EB; --cgy-blue-500:#3B82F6; --cgy-blue-100:#E8F0FE;
+  --cgy-gray-50:#F4F6FA; --cgy-gray-100:#EDF0F5; --cgy-gray-200:#E3E8F0; --cgy-gray-400:#9AA5B5;
+  --cgy-gray-600:#5B6B82; --cgy-gray-900:#1C2536; --white:#FFFFFF;
+  --radius-lg:16px; --shadow-soft:0 4px 18px rgba(15,42,84,0.06);
+}
+*{box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--cgy-gray-50);color:var(--cgy-gray-900);font-size:14.5px;}
+a{text-decoration:none;}
+
+/* ===== NAVBAR ATAS ===== */
+.topbar{
+  position:sticky;top:0;z-index:1000;
+  background:linear-gradient(195deg,var(--cgy-navy-900) 0%, var(--cgy-navy-800) 100%);
+  color:#fff;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:0 4px 16px rgba(11,30,61,.25);
+}
+.topbar-brand{display:flex;align-items:center;gap:12px;padding:12px 0;}
+.brand-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--cgy-blue-500),var(--cgy-blue-700));display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:14px;}
+.topbar-brand .b1{font-weight:700;font-size:15px;line-height:1.1;}
+.topbar-brand .b2{font-size:10.5px;color:#8DA3C7;}
+.topnav{display:flex;gap:4px;align-self:stretch;align-items:stretch;overflow-x:auto;}
+.topnav a{
+  display:flex;align-items:center;gap:8px;padding:0 16px;color:#B7C6E0;font-size:13.5px;font-weight:500;
+  border-bottom:3px solid transparent;white-space:nowrap;transition:all .15s ease;
+}
+.topnav a:hover{color:#fff;background:rgba(255,255,255,.05);}
+.topnav a.active{color:#fff;border-bottom-color:var(--cgy-blue-500);background:rgba(255,255,255,.07);}
+.topbar-right{display:flex;align-items:center;gap:12px;padding:10px 0;}
+.topbar-right img{width:36px;height:36px;border-radius:10px;object-fit:cover;}
+.btn-logout{background:rgba(239,68,68,0.15);color:#FCA5A5;border:none;padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.btn-logout:hover{background:rgba(239,68,68,0.28);color:#fff;}
+@media (max-width:820px){
+  .topbar{padding:0 14px;}
+  .topnav{order:3;width:100%;margin:0 -14px;padding:0 14px;}
+  .topnav a{padding:12px 14px;}
+  .topbar-right .who{display:none;}
+}
+
+.content{padding:26px 28px 50px;max-width:1100px;margin:0 auto;}
+@media (max-width:575px){.content{padding:18px 14px 40px;}}
+
+/* ===== PANEL & KOMPONEN ===== */
+.panel{background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);border:1px solid var(--cgy-gray-100);margin-bottom:20px;}
+.panel-header{padding:16px 20px;border-bottom:1px solid var(--cgy-gray-100);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.panel-header h6{margin:0;font-weight:700;font-size:14.5px;}
+.panel-header .panel-sub{font-size:11.5px;color:var(--cgy-gray-400);display:block;}
+.panel-body{padding:18px 20px;}
+.page-title{font-weight:700;margin:0 0 4px;} .page-sub{color:var(--cgy-gray-600);font-size:13px;margin-bottom:18px;}
+
+.table-cgy thead th{font-size:11px;text-transform:uppercase;color:var(--cgy-gray-400);font-weight:600;border-bottom:1px solid var(--cgy-gray-100);padding:9px 10px;white-space:nowrap;}
+.table-cgy tbody td{padding:11px 10px;font-size:13px;border-bottom:1px solid var(--cgy-gray-50);vertical-align:middle;}
+.badge-status{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap;}
+.badge-status.hadir,.badge-status.disetujui{background:#E7F8EE;color:#16A34A;}
+.badge-status.terlambat,.badge-status.menunggu{background:#FFF6E0;color:#D97706;}
+.badge-status.izin{background:#E8F0FE;color:#2563EB;}
+.badge-status.sakit{background:#F3E8FF;color:#7C3AED;}
+.badge-status.alpha,.badge-status.ditolak{background:#FDEDED;color:#EF4444;}
+
+.form-cgy-label{font-size:12.5px;font-weight:600;margin-bottom:6px;display:block;}
+.form-cgy-control{width:100%;padding:10px 13px;border-radius:10px;border:1px solid var(--cgy-gray-200);background:var(--cgy-gray-50);font-size:13.3px;font-family:'Poppins',sans-serif;outline:none;transition:border .15s,box-shadow .15s,background .15s;}
+.form-cgy-control:focus{border-color:var(--cgy-blue-500);box-shadow:0 0 0 3px rgba(59,130,246,0.15);background:var(--white);}
+.hint{font-size:11.5px;color:var(--cgy-gray-600);margin-top:5px;}
+.btn-cgy{border:none;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .18s ease;}
+.btn-cgy-primary{background:var(--cgy-blue-600);color:#fff;box-shadow:0 6px 14px rgba(37,99,235,0.3);}
+.btn-cgy-primary:hover{background:var(--cgy-blue-700);color:#fff;}
+.btn-cgy-primary:disabled{background:#9DB8F5;box-shadow:none;cursor:not-allowed;}
+.btn-cgy-outline{background:var(--white);color:var(--cgy-gray-900);border:1px solid var(--cgy-gray-200);}
+.btn-cgy-outline:hover{background:var(--cgy-gray-100);}
+
+.subtabs{display:flex;gap:6px;margin-bottom:18px;background:var(--white);padding:5px;border-radius:12px;border:1px solid var(--cgy-gray-100);width:fit-content;max-width:100%;overflow-x:auto;}
+.subtabs button{border:none;background:transparent;padding:8px 16px;border-radius:9px;font-size:13px;font-weight:600;color:var(--cgy-gray-600);white-space:nowrap;}
+.subtabs button.active{background:var(--cgy-blue-600);color:#fff;}
+
+/* ===== ABSEN HARIAN ===== */
+.clock-card{background:linear-gradient(120deg,var(--cgy-blue-600),var(--cgy-blue-700));color:#fff;border-radius:var(--radius-lg);padding:22px 26px;box-shadow:0 10px 26px rgba(37,99,235,0.28);margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+.clock-card .lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:#CFE0FF;font-weight:600;}
+.clock-card .jam{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;}
+.clock-card .tgl{font-size:13.5px;color:#DCE7FF;}
+.clock-card .aturan{font-size:12px;color:#DCE7FF;text-align:right;line-height:1.7;}
+.banner{border-radius:12px;padding:12px 16px;font-size:13px;margin-bottom:18px;display:flex;gap:10px;align-items:flex-start;}
+.banner.warn{background:#FFF6E0;color:#92400E;} .banner.danger{background:#FDEDED;color:#B91C1C;} .banner.ok{background:#E7F8EE;color:#166534;}
+
+.stepper{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:10px;}
+@media (max-width:575px){.stepper{grid-template-columns:1fr 1fr;}}
+.step{border:1.5px solid var(--cgy-gray-200);border-radius:12px;padding:12px 14px;background:var(--white);}
+.step .s-ic{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cgy-gray-100);color:var(--cgy-gray-400);font-size:13px;margin-bottom:8px;}
+.step .s-t{font-size:12.5px;font-weight:600;} .step .s-w{font-size:12px;color:var(--cgy-gray-400);}
+.step.done{border-color:#86EFAC;background:#F0FDF4;} .step.done .s-ic{background:#16A34A;color:#fff;} .step.done .s-w{color:#166534;font-weight:600;}
+.step.current{border-color:var(--cgy-blue-500);box-shadow:0 0 0 3px rgba(59,130,246,.15);} .step.current .s-ic{background:var(--cgy-blue-600);color:#fff;}
+
+.gps-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:8px;background:var(--cgy-gray-400);}
+.gps-dot.ok{background:#16A34A;} .gps-dot.bad{background:#EF4444;} .gps-dot.wait{background:#F59E0B;animation:pulse 1.2s infinite;}
+@keyframes pulse{50%{opacity:.3}}
+
+.cam-box{position:relative;background:#0B1E3D;border-radius:14px;overflow:hidden;aspect-ratio:4/3;max-width:360px;display:flex;align-items:center;justify-content:center;color:#8DA3C7;font-size:13px;text-align:center;}
+.cam-box video,.cam-box img{width:100%;height:100%;object-fit:cover;display:block;}
+.cam-box video{transform:scaleX(-1);}
+.seg{display:flex;gap:6px;flex-wrap:wrap;}
+.seg button{border:1.5px solid var(--cgy-gray-200);background:#fff;border-radius:10px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--cgy-gray-600);}
+.seg button.active{border-color:var(--cgy-blue-600);background:var(--cgy-blue-100);color:var(--cgy-blue-700);}
+
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media (max-width:575px){.info-grid{grid-template-columns:1fr;}}
+.ic-label{font-size:11.5px;color:var(--cgy-gray-400);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+.ic-value{font-size:15px;font-weight:600;margin-top:2px;word-break:break-word;}
+.avatar-lg{width:84px;height:84px;border-radius:20px;object-fit:cover;}
+.empty{text-align:center;padding:30px 16px;color:var(--cgy-gray-400);font-size:13px;}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ATAS ================= -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <div class="brand-badge">CGY</div>
+    <div><div class="b1">CGY</div><div class="b2">Portal Siswa</div></div>
+  </div>
+
+  <nav class="topnav" id="topnav">
+    <a href="#absen" data-view="absen"><i class="fa-solid fa-fingerprint"></i> Absen</a>
+    <a href="#izin" data-view="izin"><i class="fa-solid fa-file-medical"></i> Pengajuan Izin &amp; Sakit</a>
+    <a href="#profil" data-view="profil"><i class="fa-solid fa-user"></i> Profil Siswa</a>
+  </nav>
+
+  <div class="topbar-right">
+    <img id="profileFoto" src="https://i.pravatar.cc/80?img=32" alt="siswa">
+    <div class="who">
+      <div style="font-size:12.8px;font-weight:600;" id="profileNama">-</div>
+      <div style="font-size:10.6px;color:#9AB4DE;">Siswa</div>
+    </div>
+    <button class="btn-logout" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> <span class="d-none d-sm-inline">Keluar</span></button>
+  </div>
+</header>
+
+<main class="content">
+
+<!-- ====================================================== VIEW: ABSEN -->
+<section id="view-absen" class="d-none">
+  <div class="subtabs" id="subtabsAbsen">
+    <button class="active" data-sub="harian"><i class="fa-solid fa-calendar-day me-1"></i> Absen Harian</button>
+    <button data-sub="koreksi"><i class="fa-solid fa-clock-rotate-left me-1"></i> Koreksi Absen (Lupa Tap)</button>
+  </div>
+
+  <!-- ---------- ABSEN HARIAN ---------- -->
+  <div id="sub-harian">
+    <div class="clock-card">
+      <div>
+        <div class="lbl"><i class="fa-regular fa-clock me-1"></i> Waktu Server Saat Ini</div>
+        <div class="jam" id="jamServer">--:--:--</div>
+        <div class="tgl" id="tglServer">-</div>
+      </div>
+      <div class="aturan" id="aturanRingkas"></div>
+    </div>
+
+    <div id="bannerAbsen"></div>
+
+    <div class="panel">
+      <div class="panel-header"><div><h6>Status Absen</h6><span class="panel-sub" id="subStatus">Memuat...</span></div><span id="badgeStatusHariIni"></span></div>
+      <div class="panel-body"><div class="stepper" id="stepper"></div></div>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="panel h-100" style="margin-bottom:0;">
+          <div class="panel-header">
+            <div><h6><i class="fa-solid fa-location-dot text-primary me-2"></i>Lokasi GPS Anda</h6><span class="panel-sub">Wajib berada di sekitar tempat PKL untuk bisa absen</span></div>
+            <button class="btn-cgy btn-cgy-outline" id="btnRefreshGps" style="padding:6px 12px;font-size:12px;"><i class="fa-solid fa-rotate"></i> Perbarui</button>
+          </div>
+          <div class="panel-body">
+            <div style="font-size:14px;font-weight:600;"><span class="gps-dot wait" id="gpsDot"></span><span id="gpsStatus">Mendeteksi lokasi...</span></div>
+            <div class="hint" id="gpsDetail">Izinkan akses lokasi pada browser.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" id="kolomSelfie">
+        <div class="panel h-100" style="margin-bottom:0;">
+          <div class="panel-header"><div><h6><i class="fa-solid fa-camera text-primary me-2"></i>Verifikasi Wajah (Selfie)</h6><span class="panel-sub" id="selfieSub">Wajib difoto sebelum absen</span></div></div>
+          <div class="panel-body">
+            <div class="cam-box" id="camBox"><div class="p-3"><i class="fa-solid fa-camera fa-2x mb-2 d-block"></i>Kamera belum aktif</div></div>
+            <canvas id="camCanvas" class="d-none"></canvas>
+            <div class="d-flex gap-2 flex-wrap mt-3">
+              <button class="btn-cgy btn-cgy-outline" id="btnKamera"><i class="fa-solid fa-video"></i> Aktifkan Kamera</button>
+              <button class="btn-cgy btn-cgy-primary d-none" id="btnJepret"><i class="fa-solid fa-camera"></i> Ambil Foto</button>
+              <button class="btn-cgy btn-cgy-outline d-none" id="btnUlangFoto"><i class="fa-solid fa-rotate-left"></i> Foto Ulang</button>
+            </div>
+            <div class="hint" id="selfieHint"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel mt-3" id="panelAksi">
+      <div class="panel-body">
+        <div id="pilihAksiWrap" class="mb-3 d-none"><div class="form-cgy-label">Pilih absen</div><div class="seg" id="pilihAksi"></div></div>
+        <button class="btn-cgy btn-cgy-primary w-100" id="btnAbsen" style="padding:14px;font-size:15px;" disabled><i class="fa-solid fa-fingerprint"></i> <span id="btnAbsenLabel">Absen</span></button>
+        <div class="hint text-center mt-2" id="alasanTombol"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header"><div><h6>Riwayat Absensi Saya</h6><span class="panel-sub">10 catatan terakhir</span></div></div>
+      <div class="panel-body p-0"><div class="table-responsive">
+        <table class="table table-cgy mb-0">
+          <thead><tr><th>Tanggal</th><th>Masuk</th><th class="col-ist">Istirahat</th><th>Pulang</th><th>Status</th><th>Keterangan</th></tr></thead>
+          <tbody id="tabelAbsensiBody"><tr><td colspan="6" class="empty">Memuat data...</td></tr></tbody>
+        </table></div></div>
+    </div>
+  </div>
+
+  <!-- ---------- KOREKSI ABSEN ---------- -->
+  <div id="sub-koreksi" class="d-none">
+    <h5 class="page-title">Koreksi Absen (Lupa Tap)</h5>
+    <p class="page-sub">Ajukan koreksi jika Anda lupa absen atau absen gagal. Admin akan memeriksa lalu menyetujui atau menolak.</p>
+    <div class="panel">
+      <div class="panel-header"><h6>Form Pengajuan Koreksi</h6></div>
+      <div class="panel-body">
+        <form id="formKoreksi" class="row g-3">
+          <div class="col-md-4">
+            <label class="form-cgy-label">Tanggal <span class="text-danger">*</span></label>
+            <input type="date" class="form-cgy-control" id="korTanggal" required>
+            <div class="hint" id="korTanggalLabel">-</div>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-cgy-label">Jam masuk seharusnya <span class="text-danger">*</span></label>
+            <input type="time" class="form-cgy-control" id="korMasuk" required>
+          </div>
+          <div class="col-6 col-md-4">
+            <label class="form-cgy-label">Jam pulang seharusnya <span class="text-danger">*</span></label>
+            <input type="time" class="form-cgy-control" id="korPulang" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-cgy-label">Kategori alasan <span class="text-danger">*</span></label>
+            <select class="form-cgy-control" id="korKategori" required></select>
+          </div>
+          <div class="col-12">
+            <label class="form-cgy-label">Detail alasan <span class="text-danger">*</span> <span class="text-muted fw-normal">(wajib diisi)</span></label>
+            <textarea class="form-cgy-control" id="korDetail" rows="3" maxlength="500" required placeholder="Jelaskan kenapa Anda perlu koreksi absen"></textarea>
+          </div>
+          <div class="col-12">
+            <label class="form-cgy-label">Foto bukti <span class="text-danger">*</span> <span class="text-muted fw-normal">(wajib, diambil langsung dengan kamera)</span></label>
+            <div class="cam-box" id="korCamBox" style="max-width:360px;"><div class="p-3"><i class="fa-solid fa-camera fa-2x mb-2 d-block"></i>Kamera belum aktif</div></div>
+            <div class="d-flex gap-2 flex-wrap mt-2">
+              <button type="button" class="btn-cgy btn-cgy-outline" id="korBtnKamera"><i class="fa-solid fa-video"></i> Aktifkan Kamera</button>
+              <button type="button" class="btn-cgy btn-cgy-primary d-none" id="korBtnJepret"><i class="fa-solid fa-camera"></i> Ambil Foto</button>
+              <button type="button" class="btn-cgy btn-cgy-outline d-none" id="korBtnUlang"><i class="fa-solid fa-rotate-left"></i> Foto Ulang</button>
+            </div>
+            <div class="hint" id="korFotoHint">Foto dari album/galeri tidak diterima. Admin akan memeriksa foto ini sebelum menyetujui.</div>
+          </div>
+          <div class="col-12"><button class="btn-cgy btn-cgy-primary" type="submit" id="btnKirimKoreksi"><i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><div><h6>Riwayat Pengajuan Koreksi Absen</h6></div></div>
+      <div class="panel-body p-0"><div class="table-responsive">
+        <table class="table table-cgy mb-0">
+          <thead><tr><th>Hari, Tanggal &amp; Tahun</th><th>Jam Masuk Seharusnya</th><th>Jam Pulang Seharusnya</th><th>Kategori Alasan</th><th>Detail Alasan</th><th>Status</th></tr></thead>
+          <tbody id="tabelKoreksi"><tr><td colspan="6" class="empty">Memuat data...</td></tr></tbody>
+        </table></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================== VIEW: IZIN & SAKIT -->
+<section id="view-izin" class="d-none">
+  <h5 class="page-title">Pengajuan Izin &amp; Sakit</h5>
+  <p class="page-sub">Ajukan izin atau sakit. Setelah disetujui admin, status absensi pada tanggal tersebut otomatis tercatat.</p>
+  <div class="panel">
+    <div class="panel-header"><h6>Ajukan Cuti</h6></div>
+    <div class="panel-body">
+      <form id="formIzin" class="row g-3">
+        <div class="col-md-4">
+          <label class="form-cgy-label">Tanggal <span class="text-danger">*</span></label>
+          <input type="date" class="form-cgy-control" id="izinTanggal" required>
+          <div class="hint" id="izinTanggalLabel">-</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-cgy-label">Kategori izin <span class="text-danger">*</span></label>
+          <select class="form-cgy-control" id="izinKategori" required>
+            <option value="Izin">Izin</option><option value="Sakit">Sakit</option>
+          </select>
+        </div>
+        <div class="col-12">
+          <label class="form-cgy-label">Keterangan <span class="text-danger">*</span> <span class="text-muted fw-normal">(wajib diisi)</span></label>
+          <textarea class="form-cgy-control" id="izinKeterangan" rows="3" maxlength="500" required placeholder="Contoh: Demam dan disarankan istirahat / Ada acara keluarga"></textarea>
+        </div>
+        <div class="col-12"><button class="btn-cgy btn-cgy-primary" type="submit" id="btnKirimIzin"><i class="fa-solid fa-paper-plane"></i> Kirim Pengajuan</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-header"><h6>Riwayat Pengajuan Izin / Sakit</h6></div>
+    <div class="panel-body p-0"><div class="table-responsive">
+      <table class="table table-cgy mb-0">
+        <thead><tr><th>Hari, Tanggal &amp; Tahun</th><th>Kategori</th><th>Keterangan</th><th>Status</th></tr></thead>
+        <tbody id="tabelIzin"><tr><td colspan="4" class="empty">Memuat data...</td></tr></tbody>
+      </table></div></div>
+  </div>
+</section>
+
+<!-- ====================================================== VIEW: PROFIL -->
+<section id="view-profil" class="d-none">
+  <div class="panel">
+    <div class="panel-body">
+      <div class="d-flex align-items-center gap-3 mb-4 flex-wrap">
+        <img class="avatar-lg" id="profilFotoBesar" src="https://i.pravatar.cc/160?img=32" alt="">
+        <div><h5 class="m-0 fw-bold" id="profNama">-</h5><div class="text-muted" style="font-size:13px;" id="profNisKelas">-</div><span class="badge-status hadir mt-2 d-inline-block" id="profStatus">-</span></div>
+      </div>
+      <div class="info-grid">
+        <div><div class="ic-label">NIS</div><div class="ic-value" id="pribadiNis">-</div></div>
+        <div><div class="ic-label">Jurusan</div><div class="ic-value" id="infoJurusan">-</div></div>
+        <div><div class="ic-label">Kelas</div><div class="ic-value" id="infoKelas">-</div></div>
+        <div><div class="ic-label">Tanggal Masuk</div><div class="ic-value" id="pribadiTanggal">-</div></div>
+        <div><div class="ic-label">Email</div><div class="ic-value" id="pribadiEmail">-</div></div>
+        <div><div class="ic-label">Telepon</div><div class="ic-value" id="pribadiTelepon">-</div></div>
+        <div style="grid-column:1/-1;"><div class="ic-label">Alamat</div><div class="ic-value" id="pribadiAlamat">-</div></div>
+      </div>
+      <div class="hint mt-3">Jika ada data yang salah, hubungi admin.</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-header"><div><h6>Ubah Kata Sandi</h6><span class="panel-sub">Kata sandi awal adalah NIS Anda. Gunakan kata sandi yang kuat dan mudah Anda ingat.</span></div></div>
+    <div class="panel-body">
+      <form id="formGantiPassword" style="max-width:420px;">
+        <label class="form-cgy-label">Kata sandi lama <span class="text-danger">*</span></label>
+        <input type="password" class="form-cgy-control mb-3" id="inputPasswordLama" required autocomplete="current-password">
+        <label class="form-cgy-label">Kata sandi baru <span class="text-danger">*</span></label>
+        <input type="password" class="form-cgy-control mb-3" id="inputPasswordBaru" placeholder="Minimal 6 karakter" required minlength="6" autocomplete="new-password">
+        <label class="form-cgy-label">Konfirmasi kata sandi baru <span class="text-danger">*</span></label>
+        <input type="password" class="form-cgy-control mb-3" id="inputPasswordKonfirmasi" required autocomplete="new-password">
+        <button type="submit" class="btn-cgy btn-cgy-primary" id="btnSimpanPassword"><i class="fa-solid fa-key"></i> Perbarui Kata Sandi</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Modal keterangan keterlambatan -->
+<div id="modalTerlambat" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(11,30,61,.45);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%;box-shadow:0 20px 50px rgba(15,42,84,.25);">
+    <h6 style="font-weight:700;margin-bottom:6px;"><i class="fa-solid fa-user-clock text-warning me-2"></i>Anda Terlambat</h6>
+    <p style="font-size:12.8px;color:var(--cgy-gray-600);" id="pesanTerlambat">Mohon isi alasan keterlambatan.</p>
+    <textarea id="inputKeteranganTerlambat" rows="3" maxlength="255" class="form-cgy-control" placeholder="Contoh: Ban motor bocor / macet parah di jalan"></textarea>
+    <div id="errKeterangan" style="color:#DC2626;font-size:12px;margin-top:6px;display:none;">Keterangan wajib diisi.</div>
+    <div class="d-flex gap-2 justify-content-end mt-3">
+      <button type="button" class="btn-cgy btn-cgy-outline" id="btnBatalTerlambat">Batal</button>
+      <button type="button" class="btn-cgy btn-cgy-primary" id="btnKirimTerlambat">Kirim &amp; Absen</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/api.js"></script>
+<script>
+// ============ AUTH GUARD (khusus siswa) ============
+const currentUser = CGY.requireAuth('user');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HARI = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const hhmm = t => t ? String(t).slice(0, 5) : '-';
+function tglLengkap(iso) {
+  if (!iso) return '-';
+  const d = new Date(String(iso).slice(0, 10) + 'T00:00:00');
+  return `${HARI[d.getDay()]}, ${d.getDate()} ${BULAN[d.getMonth()]} ${d.getFullYear()}`;
+}
+const cls = s => (s || '').toLowerCase();
+
+if (currentUser) {
+  $('profileNama').textContent = currentUser.nama;
+  if (currentUser.foto) $('profileFoto').src = currentUser.foto;
+}
+$('logoutBtn').addEventListener('click', () => CGY.confirmLogout());
+
+// ============ NAVIGASI (hash) ============
+const VIEWS = ['absen', 'izin', 'profil'];
+function tampilView() {
+  let v = (location.hash || '#absen').slice(1);
+  if (!VIEWS.includes(v)) v = 'absen';
+  VIEWS.forEach(x => $('view-' + x).classList.toggle('d-none', x !== v));
+  document.querySelectorAll('#topnav a').forEach(a => a.classList.toggle('active', a.dataset.view === v));
+  if (v !== 'absen') matikanKamera();
+  if (v === 'izin') muatIzin();
+  if (v === 'profil') muatProfil();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', tampilView);
+window.addEventListener('hashchange', () => { try { korMatikan(); } catch (e) {} });
+
+document.querySelectorAll('#subtabsAbsen button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#subtabsAbsen button').forEach(x => x.classList.toggle('active', x === b));
+  $('sub-harian').classList.toggle('d-none', b.dataset.sub !== 'harian');
+  $('sub-koreksi').classList.toggle('d-none', b.dataset.sub !== 'koreksi');
+  if (b.dataset.sub === 'koreksi') { matikanKamera(); muatKoreksi(); } else korMatikan();
+}));
+
+// ============ KONFIGURASI & WAKTU SERVER ============
+let cfg = null;            // respons /api/absensi/config
+let selisihMs = 0;         // server - lokal
+let aksiPilih = null;
+
+function waktuServer() { return new Date(Date.now() + selisihMs); } // gunakan getUTC* (jam dinding server)
+function jamServerStr() { const d = waktuServer(); return [d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()].map(n => String(n).padStart(2, '0')).join(':'); }
+function tglServerStr() { const d = waktuServer(); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`; }
+
+setInterval(() => {
+  if (!cfg) return;
+  $('jamServer').textContent = jamServerStr();
+  $('tglServer').textContent = tglLengkap(tglServerStr());
+}, 1000);
+
+async function muatConfig() {
+  const res = await CGY.get('/api/absensi/config');
+  if (!res || !res.success) { $('subStatus').textContent = 'Gagal memuat data dari server.'; return; }
+  cfg = res.data;
+  selisihMs = Date.parse(`${cfg.sekarang.tanggal}T${cfg.sekarang.jam}Z`) - Date.now();
+  renderAbsen();
+}
+
+// ============ RENDER ABSEN HARIAN ============
+const LANGKAH = {
+  masuk:             { label: 'Absen Masuk',       ikon: 'fa-right-to-bracket', endpoint: '/api/absensi/checkin' },
+  mulai_istirahat:   { label: 'Mulai Istirahat',   ikon: 'fa-mug-hot',          endpoint: '/api/absensi/istirahat/mulai' },
+  selesai_istirahat: { label: 'Selesai Istirahat', ikon: 'fa-utensils',         endpoint: '/api/absensi/istirahat/selesai' },
+  pulang:            { label: 'Absen Pulang',      ikon: 'fa-right-from-bracket', endpoint: '/api/absensi/checkout' }
+};
+
+function renderAbsen() {
+  const p = cfg.pengaturan, h = cfg.hari_ini;
+  evaluasiGps();
+
+  // Aturan ringkas
+  $('aturanRingkas').innerHTML =
+    `Masuk: <b>${hhmm(p.jam_masuk)}</b>${p.toleransi_terlambat_menit ? ` (toleransi ${p.toleransi_terlambat_menit} mnt)` : ''}<br>` +
+    `Batas terlambat: <b>${hhmm(cfg.batas_akhir_masuk)}</b><br>Pulang: mulai <b>${hhmm(p.jam_pulang)}</b>` +
+    (p.istirahat_aktif ? `<br>Istirahat maks. <b>${p.istirahat_durasi_menit}</b> mnt` : '');
+
+  // Banner
+  let banner = '';
+  if (!p.absensi_aktif) banner = '<div class="banner danger"><i class="fa-solid fa-ban mt-1"></i><div><b>Absensi sedang dinonaktifkan oleh admin.</b> Anda belum dapat melakukan absen.</div></div>';
+  else if (cfg.catatan) banner = `<div class="banner ${h && h.jam_keluar ? 'ok' : 'warn'}"><i class="fa-solid fa-circle-info mt-1"></i><div>${esc(cfg.catatan)}</div></div>`;
+  $('bannerAbsen').innerHTML = banner;
+
+  // Stepper (langkah istirahat hanya jika fitur aktif)
+  const urutan = ['masuk'].concat(p.istirahat_aktif ? ['mulai_istirahat', 'selesai_istirahat'] : [], ['pulang']);
+  const waktu = { masuk: h && h.jam_masuk, mulai_istirahat: h && h.jam_mulai_istirahat, selesai_istirahat: h && h.jam_selesai_istirahat, pulang: h && h.jam_keluar };
+  const tersedia = Object.keys(cfg.aksi || {}).filter(k => cfg.aksi[k]);
+  $('stepper').style.setProperty('--n', urutan.length);
+  $('stepper').innerHTML = urutan.map(k => {
+    const done = !!waktu[k];
+    const current = !done && tersedia.includes(k);
+    const ket = done ? hhmm(waktu[k]) : (k === 'pulang' ? `mulai ${hhmm(p.jam_pulang)}` : 'Belum');
+    return `<div class="step ${done ? 'done' : current ? 'current' : ''}">
+      <div class="s-ic"><i class="fa-solid ${done ? 'fa-check' : LANGKAH[k].ikon}"></i></div>
+      <div class="s-t">${LANGKAH[k].label}</div><div class="s-w">${ket}</div></div>`;
+  }).join('');
+
+  $('subStatus').textContent = h ? (h.jam_masuk ? 'Absen hari ini sedang berjalan' : `Status hari ini: ${h.status}`) : 'Belum absen hari ini';
+  $('badgeStatusHariIni').innerHTML = h ? `<span class="badge-status ${cls(h.status)}">${h.status}</span>` : '';
+  document.querySelectorAll('.col-ist').forEach(e => e.style.display = p.istirahat_aktif ? '' : 'none');
+
+  // Pilihan aksi
+  if (!tersedia.includes(aksiPilih)) { aksiPilih = ['selesai_istirahat', 'mulai_istirahat', 'masuk', 'pulang'].find(k => tersedia.includes(k)) || null; foto = null; }
+  $('pilihAksiWrap').classList.toggle('d-none', tersedia.length < 2);
+  $('pilihAksi').innerHTML = tersedia.map(k => `<button type="button" class="${k === aksiPilih ? 'active' : ''}" data-aksi="${k}">${LANGKAH[k].label}</button>`).join('');
+  $('pilihAksi').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { aksiPilih = b.dataset.aksi; foto = null; renderAbsen(); }));
+
+  renderSelfie();
+  renderTombol();
+}
+
+// ============ GPS ============
+let gps = { ok: false, ada: false };
+let watchId = null;
+function hitungJarak(lat1, lng1, lat2, lng2) {
+  const R = 6371000, r = d => d * Math.PI / 180;
+  const a = Math.sin(r(lat2 - lat1) / 2) ** 2 + Math.cos(r(lat1)) * Math.cos(r(lat2)) * Math.sin(r(lng2 - lng1) / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+function setGps(state, teks, detail) {
+  $('gpsDot').className = 'gps-dot ' + state;
+  $('gpsStatus').textContent = teks;
+  $('gpsDetail').textContent = detail || '';
+}
+// Hitung jarak & status radius. Dipanggil saat posisi berubah DAN saat pengaturan admin selesai dimuat/berubah.
+function evaluasiGps() {
+  if (!gps.ada) return;
+  if (!cfg) { setGps('wait', 'Lokasi terdeteksi', 'Memuat aturan absensi...'); return; }
+  const p = cfg.pengaturan;
+  gps.jarak = Math.round(hitungJarak(gps.lat, gps.lng, p.lokasi_lat, p.lokasi_lng));
+  gps.ok = gps.jarak <= p.radius_meter;
+  setGps(gps.ok ? 'ok' : 'bad',
+    gps.ok ? 'Anda berada di area PKL' : 'Anda berada di luar area PKL',
+    `Jarak ke lokasi PKL ±${gps.jarak} m (radius diizinkan ${p.radius_meter} m) · akurasi GPS ±${Math.round(gps.acc)} m`);
+  renderTombol();
+}
+
+function mulaiGps() {
+  if (!navigator.geolocation) { setGps('bad', 'GPS tidak didukung browser ini', 'Gunakan browser lain atau perangkat dengan GPS.'); return; }
+  if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+  gps = { ok: false, ada: false };
+  setGps('wait', 'Mendeteksi lokasi...', 'Izinkan akses lokasi pada browser.');
+  watchId = navigator.geolocation.watchPosition(pos => {
+    gps.ada = true; gps.lat = pos.coords.latitude; gps.lng = pos.coords.longitude; gps.acc = pos.coords.accuracy;
+    evaluasiGps();
+  }, err => {
+    gps.ok = false; gps.ada = false;
+    setGps('bad', err.code === 1 ? 'Izin lokasi ditolak' : 'Lokasi tidak dapat dideteksi',
+      err.code === 1 ? 'Izinkan lokasi di pengaturan browser, lalu klik Perbarui. (GPS butuh HTTPS atau localhost.)' : 'Pastikan GPS aktif lalu klik Perbarui.');
+    renderTombol();
+  }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+}
+$('btnRefreshGps').addEventListener('click', mulaiGps);
+
+// ============ SELFIE ============
+let foto = null;       // data URL JPEG
+let stream = null;
+
+function perluSelfie() { return !!(cfg && aksiPilih && cfg.selfie_wajib[aksiPilih]); }
+
+function matikanKamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+}
+function resetCamBox() {
+  matikanKamera();
+  $('camBox').innerHTML = '<div class="p-3"><i class="fa-solid fa-camera fa-2x mb-2 d-block"></i>Kamera belum aktif</div>';
+}
+function renderSelfie() {
+  const perlu = perluSelfie();
+  // Jika admin mematikan selfie, bagian ini tidak ditampilkan sama sekali
+  $('kolomSelfie').classList.toggle('d-none', !(cfg.pengaturan.selfie_aktif && perlu));
+  $('selfieSub').textContent = aksiPilih ? `Wajib difoto untuk ${LANGKAH[aksiPilih].label.toLowerCase()}` : '';
+  if (!perlu) { foto = null; resetCamBox(); return; }
+  const adaKamera = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  $('btnKamera').classList.toggle('d-none', !!stream || !!foto);
+  $('btnJepret').classList.toggle('d-none', !stream || !!foto);
+  $('btnUlangFoto').classList.toggle('d-none', !foto);
+  if (foto) $('camBox').innerHTML = `<img src="${foto}" alt="selfie">`;
+  $('selfieHint').textContent = foto ? 'Foto siap dikirim.' : (adaKamera ? 'Klik "Aktifkan Kamera", hadapkan wajah ke kamera, lalu ambil foto. Foto dari album/galeri tidak diterima.' : 'Kamera tidak tersedia di perangkat/browser ini. Buka lewat HTTPS atau localhost dan izinkan kamera.');
+}
+$('btnKamera').addEventListener('click', async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 540 } }, audio: false });
+    const v = document.createElement('video'); v.autoplay = true; v.playsInline = true; v.muted = true; v.srcObject = stream;
+    $('camBox').innerHTML = ''; $('camBox').appendChild(v);
+    await v.play().catch(() => {});
+  } catch (e) {
+    stream = null;
+    $('selfieHint').textContent = 'Kamera tidak dapat diakses (izin ditolak atau butuh HTTPS/localhost). Izinkan akses kamera lalu coba lagi.';
+    return;
+  }
+  renderSelfie();
+});
+function dariCanvas(sumber, w, h) {
+  const maks = 480, skala = Math.min(1, maks / Math.max(w, h));
+  const c = $('camCanvas'); c.width = Math.round(w * skala); c.height = Math.round(h * skala);
+  c.getContext('2d').drawImage(sumber, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', 0.72);
+}
+$('btnJepret').addEventListener('click', () => {
+  const v = $('camBox').querySelector('video');
+  if (!v || !v.videoWidth) return;
+  foto = dariCanvas(v, v.videoWidth, v.videoHeight);
+  matikanKamera(); renderSelfie(); renderTombol();
+});
+$('btnUlangFoto').addEventListener('click', () => { foto = null; resetCamBox(); renderSelfie(); renderTombol(); });
+
+// ============ FOTO BUKTI KOREKSI (kamera saja) ============
+let korFoto = null, korStream = null;
+const KOR_KOSONG = '<div class="p-3"><i class="fa-solid fa-camera fa-2x mb-2 d-block"></i>Kamera belum aktif</div>';
+function korMatikan() { if (korStream) { korStream.getTracks().forEach(t => t.stop()); korStream = null; } }
+function korRender() {
+  $('korBtnKamera').classList.toggle('d-none', !!korStream || !!korFoto);
+  $('korBtnJepret').classList.toggle('d-none', !korStream || !!korFoto);
+  $('korBtnUlang').classList.toggle('d-none', !korFoto);
+  if (korFoto) $('korCamBox').innerHTML = `<img src="${korFoto}" alt="bukti">`;
+}
+function korReset() { korMatikan(); korFoto = null; $('korCamBox').innerHTML = KOR_KOSONG; korRender(); }
+$('korBtnKamera').addEventListener('click', async () => {
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) { $('korFotoHint').textContent = 'Kamera tidak tersedia. Buka lewat HTTPS atau localhost.'; return; }
+  try {
+    korStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 540 } }, audio: false });
+    const v = document.createElement('video'); v.autoplay = true; v.playsInline = true; v.muted = true; v.srcObject = korStream;
+    $('korCamBox').innerHTML = ''; $('korCamBox').appendChild(v);
+    await v.play().catch(() => {});
+    korRender();
+  } catch (e) { korStream = null; $('korFotoHint').textContent = 'Kamera tidak dapat diakses. Izinkan akses kamera lalu coba lagi.'; }
+});
+$('korBtnJepret').addEventListener('click', () => {
+  const v = $('korCamBox').querySelector('video');
+  if (!v || !v.videoWidth) return;
+  korFoto = dariCanvas(v, v.videoWidth, v.videoHeight); korMatikan(); korRender();
+});
+$('korBtnUlang').addEventListener('click', korReset);
+
+// ============ TOMBOL ABSEN ============
+function renderTombol() {
+  if (!cfg) return;
+  const btn = $('btnAbsen');
+  let alasan = '';
+  if (!cfg.pengaturan.absensi_aktif) alasan = 'Absensi dinonaktifkan oleh admin.';
+  else if (!aksiPilih) alasan = cfg.catatan || 'Tidak ada absen yang tersedia saat ini.';
+  else if (!gps.ada) alasan = 'Menunggu lokasi GPS Anda.';
+  else if (!gps.ok) alasan = 'Anda harus berada di area PKL untuk absen.';
+  else if (perluSelfie() && !foto) alasan = 'Ambil foto selfie terlebih dahulu.';
+  btn.disabled = !!alasan;
+  $('btnAbsenLabel').textContent = aksiPilih ? LANGKAH[aksiPilih].label : 'Absen';
+  $('alasanTombol').textContent = alasan;
+}
+
+function mintaKeterangan(pesan) {
+  return new Promise(resolve => {
+    const modal = $('modalTerlambat'), input = $('inputKeteranganTerlambat'), err = $('errKeterangan');
+    $('pesanTerlambat').textContent = pesan;
+    input.value = ''; err.style.display = 'none';
+    modal.style.display = 'flex'; input.focus();
+    const tutup = v => { modal.style.display = 'none'; resolve(v); };
+    $('btnBatalTerlambat').onclick = () => tutup(null);
+    $('btnKirimTerlambat').onclick = () => { const v = input.value.trim(); if (!v) { err.style.display = 'block'; return; } tutup(v); };
+  });
+}
+
+async function kirimAbsen(keterangan) {
+  const body = { latitude: gps.lat, longitude: gps.lng };
+  if (perluSelfie()) body.foto = foto;
+  if (keterangan) body.keterangan = keterangan;
+  return CGY.post(LANGKAH[aksiPilih].endpoint, body);
+}
+
+$('btnAbsen').addEventListener('click', async () => {
+  if (!aksiPilih) return;
+  const btn = $('btnAbsen'); btn.disabled = true;
+  try {
+    let ket = null;
+    // Absen masuk setelah batas hadir -> wajib keterangan
+    if (aksiPilih === 'masuk' && jamServerStr() > cfg.batas_hadir) {
+      ket = await mintaKeterangan(`Anda terlambat (lewat pukul ${hhmm(cfg.batas_hadir)}). Mohon isi keterangan keterlambatan.`);
+      if (!ket) { renderTombol(); return; }
+    }
+    let res = await kirimAbsen(ket);
+    if (res && res.code === 'KETERANGAN_WAJIB') {
+      ket = await mintaKeterangan(res.message);
+      if (!ket) { renderTombol(); return; }
+      res = await kirimAbsen(ket);
+    }
+    if (res && res.success) { CGY.toast(res.message); foto = null; resetCamBox(); }
+    else if (res) CGY.toast(res.message || 'Absen gagal.', 'error');
+  } catch (e) {
+    CGY.toast('Absen gagal: ' + (e.message || 'kesalahan jaringan'), 'error');
+  }
+  await muatConfig(); muatRiwayat();
+});
+
+// ============ RIWAYAT ABSENSI ============
+async function muatRiwayat() {
+  const res = await CGY.get('/api/absensi');
+  const tbody = $('tabelAbsensiBody');
+  if (!res || !res.success) { tbody.innerHTML = '<tr><td colspan="6" class="empty">Gagal memuat riwayat absensi dari server.</td></tr>'; return; }
+  if (!res.data.length) { tbody.innerHTML = '<tr><td colspan="6" class="empty">Belum ada riwayat absensi.</td></tr>'; return; }
+  const ist = !cfg || cfg.pengaturan.istirahat_aktif;
+  tbody.innerHTML = res.data.slice(0, 10).map(a => `
+    <tr>
+      <td>${tglLengkap(a.tanggal)}</td>
+      <td>${hhmm(a.jam_masuk)}</td>
+      <td class="col-ist" ${ist ? '' : 'style="display:none"'}>${a.jam_mulai_istirahat ? hhmm(a.jam_mulai_istirahat) + ' – ' + hhmm(a.jam_selesai_istirahat) : '-'}</td>
+      <td>${hhmm(a.jam_keluar)}</td>
+      <td><span class="badge-status ${cls(a.status)}">${a.status}</span></td>
+      <td>${esc(a.keterangan || '-')}</td>
+    </tr>`).join('');
+}
+
+// ============ BATAS TANGGAL FORM ============
+function tambahHari(iso, n) { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function aturTanggalForm() {
+  if (!cfg) return;
+  const hari = cfg.sekarang.tanggal, n = cfg.pengaturan.batas_pengajuan_hari;
+  $('korTanggal').min = tambahHari(hari, -n); $('korTanggal').max = hari;
+  $('izinTanggal').min = tambahHari(hari, -n); $('izinTanggal').max = tambahHari(hari, n);
+  if (!$('korTanggal').value) $('korTanggal').value = hari;
+  if (!$('izinTanggal').value) $('izinTanggal').value = hari;
+  labelTanggal();
+}
+function labelTanggal() {
+  $('korTanggalLabel').textContent = $('korTanggal').value ? tglLengkap($('korTanggal').value) : '-';
+  $('izinTanggalLabel').textContent = $('izinTanggal').value ? tglLengkap($('izinTanggal').value) : '-';
+}
+$('korTanggal').addEventListener('change', labelTanggal);
+$('izinTanggal').addEventListener('change', labelTanggal);
+
+// ============ KOREKSI ABSEN ============
+async function muatKategoriKoreksi() {
+  const res = await CGY.get('/api/pengajuan/kategori-koreksi');
+  if (res && res.success) $('korKategori').innerHTML = '<option value="">- Pilih kategori -</option>' + res.data.map(k => `<option>${esc(k)}</option>`).join('');
+}
+async function muatKoreksi() {
+  const res = await CGY.get('/api/pengajuan/koreksi');
+  const tb = $('tabelKoreksi');
+  if (!res || !res.success) { tb.innerHTML = '<tr><td colspan="6" class="empty">Gagal memuat riwayat.</td></tr>'; return; }
+  tb.innerHTML = res.data.length ? res.data.map(k => `
+    <tr>
+      <td>${tglLengkap(k.tanggal)}</td><td>${hhmm(k.jam_masuk)}</td><td>${hhmm(k.jam_pulang)}</td>
+      <td>${esc(k.kategori)}</td><td style="min-width:200px;">${esc(k.detail)}</td>
+      <td><span class="badge-status ${cls(k.status)}">${k.status}</span>${k.catatan_admin ? `<div class="hint">${esc(k.catatan_admin)}</div>` : ''}</td>
+    </tr>`).join('') : '<tr><td colspan="6" class="empty">Belum ada pengajuan koreksi absen.</td></tr>';
+}
+$('formKoreksi').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const detail = $('korDetail').value.trim();
+  if (!$('korKategori').value) { alert('Pilih kategori alasan.'); return; }
+  if (!korFoto) { alert('Foto bukti wajib diambil dengan kamera terlebih dahulu.'); return; }
+  if (detail.length < 5) { alert('Detail alasan wajib diisi (minimal 5 karakter).'); return; }
+  const btn = $('btnKirimKoreksi'); btn.disabled = true;
+  const res = await CGY.post('/api/pengajuan/koreksi', {
+    tanggal: $('korTanggal').value, jam_masuk: $('korMasuk').value, jam_pulang: $('korPulang').value,
+    kategori: $('korKategori').value, detail, foto: korFoto
+  });
+  btn.disabled = false;
+  if (res && res.success) { CGY.toast(res.message); $('formKoreksi').reset(); korReset(); aturTanggalForm(); muatKoreksi(); }
+  else if (res) alert(res.message || 'Gagal mengirim pengajuan.');
+});
+
+// ============ IZIN & SAKIT ============
+async function muatIzin() {
+  const res = await CGY.get('/api/pengajuan/izin');
+  const tb = $('tabelIzin');
+  if (!res || !res.success) { tb.innerHTML = '<tr><td colspan="4" class="empty">Gagal memuat riwayat.</td></tr>'; return; }
+  tb.innerHTML = res.data.length ? res.data.map(p => `
+    <tr>
+      <td>${tglLengkap(p.tanggal)}</td>
+      <td><span class="badge-status ${cls(p.kategori)}">${p.kategori}</span></td>
+      <td style="min-width:200px;">${esc(p.keterangan)}</td>
+      <td><span class="badge-status ${cls(p.status)}">${p.status}</span>${p.catatan_admin ? `<div class="hint">${esc(p.catatan_admin)}</div>` : ''}</td>
+    </tr>`).join('') : '<tr><td colspan="4" class="empty">Belum ada pengajuan izin / sakit.</td></tr>';
+}
+$('formIzin').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const ket = $('izinKeterangan').value.trim();
+  if (ket.length < 5) { alert('Keterangan wajib diisi (minimal 5 karakter).'); return; }
+  const btn = $('btnKirimIzin'); btn.disabled = true;
+  const res = await CGY.post('/api/pengajuan/izin', { tanggal: $('izinTanggal').value, kategori: $('izinKategori').value, keterangan: ket });
+  btn.disabled = false;
+  if (res && res.success) { CGY.toast(res.message); $('formIzin').reset(); aturTanggalForm(); muatIzin(); }
+  else if (res) alert(res.message || 'Gagal mengirim pengajuan.');
+});
+
+// ============ PROFIL ============
+let profilDimuat = false;
+async function muatProfil() {
+  if (profilDimuat) return;
+  const res = await CGY.get(`/api/siswa/${currentUser.siswa_id}`);
+  if (!res || !res.success) return;
+  const k = res.data; profilDimuat = true;
+  $('profNama').textContent = k.nama;
+  $('profNisKelas').textContent = `NIS ${k.nis}${k.tingkat ? ' · ' + k.tingkat + ' ' + k.nama_kelas : ''}`;
+  $('profStatus').textContent = k.status;
+  if (k.foto) { $('profilFotoBesar').src = k.foto; $('profileFoto').src = k.foto; }
+  $('infoJurusan').textContent = k.nama_jurusan || '-';
+  $('infoKelas').textContent = k.tingkat ? `${k.tingkat} ${k.nama_kelas}` : '-';
+  $('pribadiNis').textContent = k.nis;
+  $('pribadiEmail').textContent = k.email || '-';
+  $('pribadiTelepon').textContent = k.telepon || '-';
+  $('pribadiTanggal').textContent = tglLengkap(k.tanggal_masuk);
+  $('pribadiAlamat').textContent = k.alamat || '-';
+}
+
+$('formGantiPassword').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const lama = $('inputPasswordLama').value, baru = $('inputPasswordBaru').value;
+  if (baru !== $('inputPasswordKonfirmasi').value) { alert('Konfirmasi kata sandi baru tidak cocok.'); return; }
+  const btn = $('btnSimpanPassword'); btn.disabled = true;
+  const res = await CGY.put('/api/auth/password', { password_lama: lama, password_baru: baru });
+  btn.disabled = false;
+  if (res && res.success) { $('formGantiPassword').reset(); CGY.toast('Kata sandi berhasil diperbarui.'); }
+  else if (res) alert(res.message || 'Gagal memperbarui kata sandi.');
+});
+
+// ============ INIT ============
+(async function init() {
+  tampilView();
+  mulaiGps();
+  await muatConfig();
+  aturTanggalForm();
+  muatKategoriKoreksi();
+  muatRiwayat();
+  muatKoreksi();
+  setInterval(muatConfig, 60000); // sinkron ulang waktu server & pengaturan admin tiap 1 menit
+})();
+</script>
+
+</body>
+</html>
